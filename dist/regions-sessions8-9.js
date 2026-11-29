@@ -1,4 +1,11 @@
-/* Regional chapters from Sessions 8 and 9. */
+/* Shared renderer for regional chapters from Sessions 8–11. */
+function registerRegionalSessions(target, additional) {
+ for (const key of ['chapters', 'units', 'pages', 'handouts', 'transcripts']) target[key].push(...additional[key]);
+ for (const key of ['photos', 'photoGroups', 'flows', 'checks', 'references']) Object.assign(target[key], additional[key]);
+}
+
+registerRegionalSessions(regionsSessions89, regionsSessions1011);
+const session1011ChapterIds = new Set(regionsSessions1011.chapters.map(chapter => chapter.id));
 function sessions89Figure(id) {
  const anchor = `s89-${id}`;
  const group = regionsSessions89.photoGroups[id];
@@ -57,9 +64,11 @@ for (const unit of regionsSessions89.units) {
   }))
  });
 }
+bookChapters.sort((a, b) => a.id - b.id);
+bookUnits.sort((a, b) => a.chapter - b.chapter);
 Object.assign(knowledgeFuture.find(item => item.id === 'regions'), {
- added:true, status:'法国与西班牙专章已收录',
- summary:'第 13–21 章覆盖法国主要产区，第 30 章按六个地理区域说明西班牙的风格、品质与价格。'
+ added:true, status:'法国、西班牙及第 10、11 课产区已收录',
+ summary:'第 13–21 章覆盖法国主要产区，第 22–24、30–31 章涵盖德国、奥地利、托卡伊、西班牙与葡萄牙。'
 });
 
 function sessions89ReviewTable(records, chapter) {
@@ -84,14 +93,16 @@ bookReviewView = function(id) {
  const chapter = regionsSessions89.chapters.find(chapter => chapter.id === Number(id));
  if (!chapter) return earlierBookReview(id);
  const references = regionsSessions89.references[id] || [];
+ const newCourse = session1011ChapterIds.has(chapter.id);
+ const lesson = newCourse ? (chapter.id === 31 ? '10' : chapter.id === 22 ? '10、11' : '11') : chapter.id === 30 ? '9' : '8';
  return `<main id="main" class="wrap book-review wm-review"><a class="back" href="#chapter/${id}">← 第 ${id} 章</a>
   <header class="page-intro"><div class="eyebrow">CHAPTER ${id} · SOURCE RECORD</div>
-  <h1 class="page-title">资料与配图核对记录</h1><p>${chapter.title} · 第 ${id === '30' ? '9' : '8'} 课</p></header>
+  <h1 class="page-title">资料与配图核对记录</h1><p>${chapter.title} · 第 ${lesson} 课</p></header>
   <section><h2>课本逐页</h2>${sessions89ReviewTable(regionsSessions89.pages, chapter)}</section>
   <section><h2>讲义图与知识点</h2>${sessions89ReviewTable(regionsSessions89.handouts, chapter)}</section>
-  <section><h2>课堂转写</h2><p>已将 11 月 18 日三份 Word 转写按主题与正文对照。原始音频待提供。</p>${sessions89ReviewTable(regionsSessions89.transcripts, chapter)}</section>
-  <section><h2>练习与品鉴</h2><p>第 8、9 课练习册原题页待提供。可先做<a href="#map/chapter/${id}">本站自编自查 →</a></p>
-  <p>照片 164 是品鉴词汇表，可到<a href="#tasting">SAT 系统品鉴 →</a>查阅相应术语。</p></section>
+  <section><h2>课堂转写</h2><p>${newCourse ? '两份 11 月 22 日课堂转写按主题索引。原始音频待提供。' : '已将 11 月 18 日三份 Word 转写按主题与正文对照。原始音频待提供。'}</p>${sessions89ReviewTable(regionsSessions89.transcripts, chapter)}</section>
+  <section><h2>练习与品鉴</h2><p>第 ${lesson} 课练习册原题页待提供。可先做<a href="#map/chapter/${id}">本站自编自查 →</a></p>
+  ${newCourse ? '' : '<p>照片 164 是品鉴词汇表，可到<a href="#tasting">SAT 系统品鉴 →</a>查阅相应术语。</p>'}</section>
   ${references.length ? `<section><h2>产区规则与数据</h2><ul>${references.map(([label,url]) =>
    `<li><a href="${url}" target="_blank" rel="noopener">${wmEscape(label)} ↗</a></li>`
   ).join('')}</ul></section>` : ''}
@@ -103,5 +114,5 @@ fullSourceAuditView = function() {
  const links = regionsSessions89.chapters.map(chapter =>
   `<a href="#review/${chapter.id}">${wmEscape(chapter.title)} →</a>`
  ).join(' · ');
- return earlierSourceAudit().replace('</header>', `<p>第 8、9 课逐页记录 · ${links}</p></header>`);
+ return earlierSourceAudit().replace('</header>', `<p>第 8–11 课资料记录 · ${links}</p></header>`);
 };
