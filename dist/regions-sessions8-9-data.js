@@ -6,8 +6,8 @@ const regionsSessions89 = {
    "en": "NORTHERN RHÔNE",
    "pages": "141–144",
    "desc": "狭谷、向阳陡坡与西拉，找到每个 cru 的典型酒色",
-   "art": "assets/s89-hermitage-slope.jpg",
-   "artAlt": "埃米塔日的向阳坡与坦恩镇"
+   "art": "assets/chapter-19-regional-cover.jpg",
+   "artAlt": "罗蒂丘的石墙梯田与罗讷河（插画）"
   },
   {
    "id": 20,
@@ -15,8 +15,8 @@ const regionsSessions89 = {
    "en": "SOUTHERN RHÔNE",
    "pages": "145–149",
    "desc": "密史脱拉风、歌海娜混合酒与特级村",
-   "art": "assets/s89-gigondas-hills.jpg",
-   "artAlt": "吉恭达斯石灰岩山脊下的葡萄园"
+   "art": "assets/chapter-20-regional-cover.jpg",
+   "artAlt": "教皇新堡的卵石与低矮葡萄藤（插画）"
   },
   {
    "id": 21,
@@ -24,8 +24,8 @@ const regionsSessions89 = {
    "en": "SOUTH OF FRANCE",
    "pages": "150–153",
    "desc": "朗格多克、鲁西永、奥克 IGP 与普罗旺斯桃红",
-   "art": "assets/s89-languedoc-vines-cover.jpg",
-   "artAlt": "法国南部葡萄藤和藤上果串"
+   "art": "assets/chapter-21-regional-cover.jpg",
+   "artAlt": "法国南部的地中海葡萄园与石屋（插画）"
   },
   {
    "id": 30,
@@ -33,8 +33,8 @@ const regionsSessions89 = {
    "en": "SPAIN",
    "pages": "189–200",
    "desc": "三种气候、六个地理区域、丹魄与陈年术语",
-   "art": "assets/s89-rioja-alta-vines.jpg",
-   "artAlt": "上里奥哈葡萄园与坎塔布连山脉"
+   "art": "assets/chapter-30-regional-cover.jpg",
+   "artAlt": "坎塔布连山下的上里奥哈葡萄园（插画）"
   }
  ],
  "photos": {

@@ -6,8 +6,8 @@
    "en": "NORTHERN RHÔNE",
    "pages": "141–144",
    "desc": "狭谷、向阳陡坡与西拉，找到每个 cru 的典型酒色",
-   "art": "assets/s89-hermitage-slope.jpg",
-   "artAlt": "埃米塔日的向阳坡与坦恩镇"
+   "art": "assets/chapter-19-regional-cover.jpg",
+   "artAlt": "罗蒂丘的石墙梯田与罗讷河（插画）"
   },
   {
    "id": 20,
@@ -15,8 +15,8 @@
    "en": "SOUTHERN RHÔNE",
    "pages": "145–149",
    "desc": "密史脱拉风、歌海娜混合酒与特级村",
-   "art": "assets/s89-gigondas-hills.jpg",
-   "artAlt": "吉恭达斯石灰岩山脊下的葡萄园"
+   "art": "assets/chapter-20-regional-cover.jpg",
+   "artAlt": "教皇新堡的卵石与低矮葡萄藤（插画）"
   },
   {
    "id": 21,
@@ -24,8 +24,8 @@
    "en": "SOUTH OF FRANCE",
    "pages": "150–153",
    "desc": "朗格多克、鲁西永、奥克 IGP 与普罗旺斯桃红",
-   "art": "assets/s89-languedoc-vines-cover.jpg",
-   "artAlt": "法国南部葡萄藤和藤上果串"
+   "art": "assets/chapter-21-regional-cover.jpg",
+   "artAlt": "法国南部的地中海葡萄园与石屋（插画）"
   },
   {
    "id": 30,
@@ -33,8 +33,8 @@
    "en": "SPAIN",
    "pages": "189–200",
    "desc": "三种气候、六个地理区域、丹魄与陈年术语",
-   "art": "assets/s89-rioja-alta-vines.jpg",
-   "artAlt": "上里奥哈葡萄园与坎塔布连山脉"
+   "art": "assets/chapter-30-regional-cover.jpg",
+   "artAlt": "坎塔布连山下的上里奥哈葡萄园（插画）"
   }
  ],
  "photos": {
@@ -265,10 +265,26 @@
   "south-rose-flow": [
    "南罗讷桃红酿造流程",
    [
-    ["采收、分拣与取汁", "Harvest & pressing", "可直接压榨取浅色果汁，或去梗、破碎并短时浸皮后压榨。歌海娜与神索常用于果味桃红。"],
-    ["发酵", "Fermentation", "先与果皮分离，再选择容器、温度与酵母。想保鲜果时可用中性容器、较低温度和保护性处理。"],
-    ["乳酸转化与熟化", "MLC & maturation", "需要保留鲜爽酸度时可限制苹果酸–乳酸转化。按目标熟化，清新型多用中性容器。"],
-    ["混合、完善与装瓶", "Blending & bottling", "调配批次以统一颜色、果味和口感。澄清、稳定后装瓶，可减少氧气接触以保留新鲜度。"]
+    [
+     "采收、分拣与取汁",
+     "Harvest & pressing",
+     "可直接压榨取浅色果汁，或去梗、破碎并短时浸皮后压榨。歌海娜与神索常用于果味桃红。"
+    ],
+    [
+     "发酵",
+     "Fermentation",
+     "先与果皮分离，再选择容器、温度与酵母。想保鲜果时可用中性容器、较低温度和保护性处理。"
+    ],
+    [
+     "乳酸转化与熟化",
+     "MLC & maturation",
+     "需要保留鲜爽酸度时可限制苹果酸–乳酸转化。按目标熟化，清新型多用中性容器。"
+    ],
+    [
+     "混合、完善与装瓶",
+     "Blending & bottling",
+     "调配批次以统一颜色、果味和口感。澄清、稳定后装瓶，可减少氧气接触以保留新鲜度。"
+    ]
    ],
    "关键顺序是先压榨、后发酵。皮汁接触通常较短，塔维勒可用相对更多的萃取做出饱满桃红。"
   ],
@@ -610,9 +626,18 @@
     "里奥哈 DOCa · 产地与陈年分类",
     "https://riojawine.com/en-gb/the-designation/classification/"
    ],
-   ["里奥哈 DOCa · 白酒和桃红陈酿的最低时间", "https://riojawine.com/wp-content/uploads/2023/07/relato-marca-rioja-en.pdf"],
-   ["OIV · 2025 年葡萄园面积和葡萄酒产量", "https://www.oiv.int/sites/default/files/2026-05/OIV-State_of_the_World_Wine_Sector_in_2025.pdf"],
-   ["Marqués de Riscal · 卢埃达白酒的历史", "https://www.marquesderiscal.com/en/do-rueda"],
+   [
+    "里奥哈 DOCa · 白酒和桃红陈酿的最低时间",
+    "https://riojawine.com/wp-content/uploads/2023/07/relato-marca-rioja-en.pdf"
+   ],
+   [
+    "OIV · 2025 年葡萄园面积和葡萄酒产量",
+    "https://www.oiv.int/sites/default/files/2026-05/OIV-State_of_the_World_Wine_Sector_in_2025.pdf"
+   ],
+   [
+    "Marqués de Riscal · 卢埃达白酒的历史",
+    "https://www.marquesderiscal.com/en/do-rueda"
+   ],
    [
     "卢埃达 DO · 各类酒款和主要品种最低比例",
     "https://dorueda.com/vinos/"
@@ -633,8 +658,14 @@
    ]
   ],
   "21": [
-   ["法国 INAO · 菲图的酒色与沿海、内陆园地", "https://www.inao.gouv.fr/en/node/38344"],
-   ["法国农业部 · 鲁西永丘村庄 AOP 规范", "https://info.agriculture.gouv.fr/boagri/document_administratif-0987fc2a-14be-4f0a-9bc7-b08cc3abf745/telechargement"],
+   [
+    "法国 INAO · 菲图的酒色与沿海、内陆园地",
+    "https://www.inao.gouv.fr/en/node/38344"
+   ],
+   [
+    "法国农业部 · 鲁西永丘村庄 AOP 规范",
+    "https://info.agriculture.gouv.fr/boagri/document_administratif-0987fc2a-14be-4f0a-9bc7-b08cc3abf745/telechargement"
+   ],
    [
     "法国 INAO · Boutenac 法定产区",
     "https://www.inao.gouv.fr/produit/boutenac-18976"
