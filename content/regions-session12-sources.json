@@ -1,0 +1,613 @@
+{
+ "chapters": [
+  {
+   "id": 25,
+   "title": "希腊",
+   "en": "GREECE",
+   "pages": "169–171",
+   "desc": "纳乌萨、奈迈阿与圣托里尼的三个本土品种",
+   "artAlt": "爱琴海火山坡上的圣托里尼葡萄园与篮式葡萄藤（插画）",
+   "art": "assets/chapter-25-regional-cover.jpg"
+  },
+  {
+   "id": 26,
+   "title": "意大利简介",
+   "en": "ITALY OVERVIEW",
+   "pages": "172–173",
+   "desc": "读酒标，从地形与本土品种理解风格",
+   "artAlt": "意大利乡间棚架、葡萄园与石砌农舍（插画）",
+   "art": "assets/chapter-26-regional-cover.jpg"
+  },
+  {
+   "id": 27,
+   "title": "意大利北部",
+   "en": "NORTHERN ITALY",
+   "pages": "174–181",
+   "desc": "阿尔卑斯山麓、威尼托风干酒与皮埃蒙特",
+   "artAlt": "皮埃蒙特朗格秋色酒乡、坡地葡萄园与巴罗洛村镇（插画）",
+   "art": "assets/chapter-27-regional-cover.jpg"
+  }
+ ],
+ "photos": {
+  "s12-greece-map": [
+   "assets/s12-greece-map.jpg",
+   840,
+   1189,
+   "图 25.1 · 希腊三个代表产区",
+   "从北部纳乌萨往南找到半岛上的奈迈阿，再向东南到爱琴海上的圣托里尼。底图为同主题讲义地图照片 273 的裁切。"
+  ],
+  "s12-kouloura": [
+   "assets/s12-kouloura.jpg",
+   1100,
+   744,
+   "图 25.2 · 圣托里尼篮式整枝",
+   "低矮的木质枝条在地面附近盘成一圈圈，果区位于篮圈内侧。这种结构让葡萄避开强风。课本照片 282 的配图裁切。"
+  ],
+  "s12-italy-map": [
+   "assets/s12-italy-map.jpg",
+   920,
+   1024,
+   "图 26.1 · 意大利产区图",
+   "从阿尔卑斯山麓的皮埃蒙特、威尼托和阿迪杰河谷，沿亚平宁半岛看向南部与岛屿。底图为同主题讲义地图照片 278 的裁切。"
+  ],
+  "s12-northeast-map": [
+   "assets/s12-northeast-map.jpg",
+   1150,
+   929,
+   "图 27.1 · 意大利东北部",
+   "山地左侧是阿迪杰河谷，西南靠加尔达湖的是瓦尔波利切拉和索阿韦，右侧靠亚得里亚海的是弗留利。底图为讲义地图照片 269 的裁切。"
+  ],
+  "s12-alto-vines": [
+   "assets/s12-alto-vines.jpg",
+   1100,
+   563,
+   "图 27.2 · 上阿迪杰的谷地和山坡",
+   "山地与河谷提供不同的海拔和受光条件。看前景有栽培管理的葡萄行，以及后方较高的山坡。课本照片 285 的配图裁切。"
+  ],
+  "s12-drying": [
+   "assets/s12-drying.jpg",
+   1140,
+   527,
+   "图 27.3 · 浅筐内风干葡萄",
+   "左侧浅筐层叠并留有空隙，右侧可见葡萄。浅筐与通风有助于水分散去并控制腐败风险。课本照片 291 的配图裁切。"
+  ],
+  "s12-piemonte-map": [
+   "assets/s12-piemonte-map.jpg",
+   890,
+   1109,
+   "图 27.4 · 皮埃蒙特",
+   "以阿尔巴为参照找巴罗洛与巴巴莱斯科，向东北找阿斯蒂，向东找加维。底图为同主题讲义地图照片 259 的裁切。"
+  ],
+  "s12-barolo-cellar": [
+   "assets/s12-barolo-cellar.jpg",
+   1150,
+   669,
+   "图 27.5 · 巴罗洛的不同尺寸橡木桶",
+   "图中大桶和较小的桶都用于熟化。桶的大小与新旧程度分别影响木香、接触比例及熟化表现。课本照片 289 的配图裁切。"
+  ]
+ },
+ "photoGroups": {},
+ "flows": {
+  "s12-valpolicella-process": [
+   "同一产区的四条酿造路线",
+   [
+    [
+     "鲜果发酵",
+     "Valpolicella",
+     "鲜果酿干红，保留清新红樱桃。"
+    ],
+    [
+     "风干果 · 发酵至干或近干",
+     "Amarone",
+     "浓缩的糖分多转为酒精，成酒饱满。"
+    ],
+    [
+     "风干果 · 保留残糖",
+     "Recioto",
+     "保留更多糖分，成酒甜而浓郁。"
+    ],
+    [
+     "基酒加果皮 · 再发酵",
+     "Ripasso",
+     "再发酵和接触果皮增加质感、颜色及风味。"
+    ]
+   ],
+   "Amarone 与 Recioto 从风干果起步。Ripasso 用已经发酵的普通干红接触它们酿造留下的果皮。"
+  ]
+ },
+ "pages": [
+  [
+   "p.169 · 照片 280",
+   "地中海气候、雨影、水分胁迫、本地品种与 PDO / PGI。",
+   "25/climate"
+  ],
+  [
+   "p.170 · 照片 281",
+   "图 25.1 与三组地理位置。北部黑喜诺、奈迈阿高度与风格。",
+   "25/climate/s89-s12-greece-map",
+   "25/reds"
+  ],
+  [
+   "p.171 · 照片 282",
+   "图 25.2 篮式整枝。圣托里尼阿斯提寇干白、风干甜酒与桶中熟化。",
+   "25/santorini/s89-s12-kouloura",
+   "25/santorini/book-25-santorini-3"
+  ],
+  [
+   "p.172 · 照片 283",
+   "DOC、DOCG 与 IGT 的欧盟层级。Classico 和 Riserva。",
+   "26/labels"
+  ],
+  [
+   "p.173 · 照片 284",
+   "图 26.1 全国地图。依据讲义中的同主题地图裁切。",
+   "26/geography/s89-s12-italy-map"
+  ],
+  [
+   "p.174 · 照片 292",
+   "图 27.1 东北部地图、山地屏障、河湖影响与沿海降雨。",
+   "27/northeast/s89-s12-northeast-map",
+   "27/northeast/book-27-northeast-1"
+  ],
+  [
+   "p.175 · 照片 285",
+   "棚架与 VSP。上阿迪杰朝向、海拔和品种，图 27.2 葡萄园。",
+   "27/northeast/book-27-northeast-1",
+   "27/northeast/s89-s12-alto-vines"
+  ],
+  [
+   "p.176 · 照片 286",
+   "特伦蒂诺谷底与高坡、泰罗德格。弗留利平原、丘陵和橙酒。威尼托湖风、雾和病害。",
+   "27/northeast/book-27-northeast-2",
+   "27/northeast/book-27-northeast-3",
+   "27/soave/book-27-soave-1"
+  ],
+  [
+   "p.177 · 照片 287",
+   "威尼托平原大批量、delle Venezie、索阿韦与瓦尔波利切拉地形、主力品种、风干的起点。",
+   "27/soave",
+   "27/valpolicella/book-27-valpolicella-1",
+   "27/valpolicella/book-27-valpolicella-2"
+  ],
+  [
+   "p.178 · 照片 291",
+   "阿玛罗尼、雷乔托、Ripasso 及图 27.3 室内浅筐。",
+   "27/valpolicella/s89-s12-drying",
+   "27/valpolicella/s89-s12-valpolicella-process"
+  ],
+  [
+   "p.179 · 照片 288",
+   "图 27.4 皮埃蒙特、天气风险、内比奥罗及巴罗洛园址。",
+   "27/nebbiolo/s89-s12-piemonte-map",
+   "27/nebbiolo/book-27-nebbiolo-2"
+  ],
+  [
+   "p.180 · 照片 289",
+   "巴罗洛村与园名、熟化最低期限、图 27.5 大小桶、巴巴莱斯科。",
+   "27/nebbiolo/book-27-nebbiolo-2",
+   "27/nebbiolo/s89-s12-barolo-cellar"
+  ],
+  [
+   "p.181 · 照片 290",
+   "巴巴莱斯科木桶时间、阿斯蒂与阿尔巴的巴贝拉和多姿桃、加维柯蒂斯。",
+   "27/nebbiolo/book-27-nebbiolo-2",
+   "27/piemonte-varieties"
+  ]
+ ],
+ "handouts": [
+  [
+   "照片 253",
+   "葡萄酒简史开场、酿酒起源与格鲁吉亚地图。重复历史地图合并。",
+   "25/climate/book-25-climate-3"
+  ],
+  [
+   "照片 254",
+   "古希腊、希腊课程导入、PDO / PGI、传统名称。",
+   "25/climate/book-25-climate-2",
+   "25/climate/book-25-climate-3"
+  ],
+  [
+   "照片 255",
+   "上阿迪杰、特伦蒂诺与弗留利导入和地图。",
+   "27/northeast/book-27-northeast-2",
+   "27/northeast/book-27-northeast-3"
+  ],
+  [
+   "照片 256",
+   "弗留利丘陵与平原。威尼托地图、葡萄品种和 Veneto IGT。",
+   "27/northeast/book-27-northeast-3",
+   "27/soave/book-27-soave-1"
+  ],
+  [
+   "照片 257",
+   "2023 年分区产量图作背景。阿玛罗尼与 Ripasso 流程图拆解为基酒、风干果和果皮用途。",
+   "27/soave/book-27-soave-1",
+   "27/valpolicella/s89-s12-valpolicella-process"
+  ],
+  [
+   "照片 258",
+   "地中海贸易路线地图。与 253、272、275 的历史背景合并。",
+   "25/climate/book-25-climate-3"
+  ],
+  [
+   "照片 259",
+   "皮埃蒙特地图，裁切用于巴罗洛与阿尔巴、阿斯蒂、加维定位。",
+   "27/nebbiolo/s89-s12-piemonte-map"
+  ],
+  [
+   "照片 260",
+   "皮埃蒙特区位与气候、内比奥罗结构、巴罗洛与巴巴莱斯科熟化。",
+   "27/nebbiolo"
+  ],
+  [
+   "照片 261",
+   "传统大桶与现代小桶、巴罗洛与巴巴莱斯科法规。",
+   "27/nebbiolo/book-27-nebbiolo-2",
+   "27/nebbiolo/book-27-nebbiolo-3"
+  ],
+  [
+   "照片 262",
+   "巴贝拉、Barbera d’Asti 与多姿桃、Dolcetto d’Alba。",
+   "27/piemonte-varieties/book-27-piemonte-varieties-1"
+  ],
+  [
+   "照片 263",
+   "柯蒂斯与 Gavi DOCG、意大利西北部复习。",
+   "27/piemonte-varieties/book-27-piemonte-varieties-2",
+   "27/nebbiolo"
+  ],
+  [
+   "照片 264",
+   "意大利中部地图为后续课程预览。已在全国图保留区域定位。",
+   "26/geography/s89-s12-italy-map"
+  ],
+  [
+   "照片 265",
+   "风干法、索阿韦地图、卡尔卡耐卡与酒标。",
+   "27/valpolicella/book-27-valpolicella-2",
+   "27/soave/book-27-soave-2"
+  ],
+  [
+   "照片 266",
+   "格鲁吉亚、两个本土品种、Qvevri 地下陶罐与白葡萄浸皮。",
+   "25/climate/book-25-climate-3"
+  ],
+  [
+   "照片 267",
+   "Ripasso、意大利东北部示例和复习汇总。",
+   "27/valpolicella/s89-s12-valpolicella-process",
+   "27/northeast"
+  ],
+  [
+   "照片 268",
+   "索阿韦酒标与瓦尔波利切拉范围、科维纳、两种风干酒。",
+   "27/soave/book-27-soave-2",
+   "27/valpolicella"
+  ],
+  [
+   "照片 269",
+   "意大利东北部地图。定位山麓、河谷和亚得里亚海。",
+   "27/northeast/s89-s12-northeast-map"
+  ],
+  [
+   "照片 270",
+   "传统与现代酿酒、全国分区及北部课程导入。",
+   "26/geography/book-26-geography-2",
+   "27/northeast/book-27-northeast-1"
+  ],
+  [
+   "照片 271",
+   "Retsina 标签、气候条件、主要品种和三个学习产区。",
+   "25/climate/book-25-climate-2",
+   "25/reds",
+   "25/santorini"
+  ],
+  [
+   "照片 272",
+   "腓尼基路线、古罗马传播和意大利课程导入。",
+   "25/climate/book-25-climate-3",
+   "26/geography"
+  ],
+  [
+   "照片 273",
+   "希腊地图。裁切图标出纳乌萨、奈迈阿和圣托里尼。",
+   "25/climate/s89-s12-greece-map"
+  ],
+  [
+   "照片 274",
+   "三种 PDO 与三个品种，圣托里尼风和篮式整枝。配比另据产区资料核对。",
+   "25/reds",
+   "25/santorini/s89-s12-kouloura",
+   "25/santorini/book-25-santorini-2"
+  ],
+  [
+   "照片 275",
+   "古希腊、腓尼基与葡萄酒传播。与历史课导入同主题。",
+   "25/climate/book-25-climate-3"
+  ],
+  [
+   "照片 276",
+   "意大利导入、年度产量图、酒标术语和 DOP / IGP。年度数据作背景。",
+   "26/labels",
+   "26/geography"
+  ],
+  [
+   "照片 277",
+   "沿海内陆、土壤、栽培、传统酿造。",
+   "26/geography",
+   "27/northeast/book-27-northeast-1"
+  ],
+  [
+   "照片 278",
+   "意大利全国地图，北部、半岛和岛屿定位。",
+   "26/geography/s89-s12-italy-map"
+  ],
+  [
+   "照片 279",
+   "意大利北部气候、阿尔卑斯山屏障、河谷与两个 DOC。",
+   "27/northeast/book-27-northeast-1",
+   "27/northeast/book-27-northeast-2"
+  ]
+ ],
+ "transcripts": [
+  [
+   "11 月 29 日 10:05 · 开头至 23:08 前",
+   "格鲁吉亚与希腊历史、松香酒、希腊三个代表产区；按课本地图和 PDO 名称核对转写失真。",
+   "25/climate",
+   "25/reds",
+   "25/santorini"
+  ],
+  [
+   "11 月 29 日 10:05 · 23:08 起",
+   "意大利课程导入、酒标、气候与传统／现代酿造。",
+   "26/labels",
+   "26/geography"
+  ],
+  [
+   "11 月 29 日 11:19 · 索阿韦至皮埃蒙特",
+   "卡尔卡耐卡、风干果与残糖、Ripasso、皮埃蒙特导入。中段夹杂与课程无关的对话，工艺按课本与产区说明核对。",
+   "27/soave",
+   "27/valpolicella",
+   "27/nebbiolo",
+   "27/piemonte-varieties"
+  ],
+  [
+   "11 月 29 日 17:46 · 北部山麓至索阿韦",
+   "阿迪杰河谷、弗留利与陶罐讨论、威尼托和健康果串风干。",
+   "27/northeast",
+   "27/soave",
+   "27/valpolicella/book-27-valpolicella-2"
+  ],
+  [
+   "11 月 29 日 21:50 · 瓦尔波利切拉至加维",
+   "从近干、甜红和再发酵推酒体，对照两个 B、巴贝拉、多姿桃和柯蒂斯。",
+   "27/valpolicella",
+   "27/nebbiolo",
+   "27/piemonte-varieties"
+  ]
+ ],
+ "checks": {
+  "25/climate": [
+   [
+    "为什么希腊一些优质葡萄园选在海拔较高或沿海的位置？",
+    "海拔、海风或海洋缓和热量，延缓成熟并帮助保酸。强风另需管理。",
+    1
+   ],
+   [
+    "PDO、PGI 和 Retsina 各回答什么问题？",
+    "前两者是来源与生产规则，Retsina 是松香酒传统名称，部分可另有 GI。",
+    2
+   ],
+   [
+    "用一句话解释 Qvevri 白葡萄酒为何会呈琥珀色和更明显酚类质感。",
+    "葡萄汁与果皮、籽一起发酵和浸渍，带入色泽和酚类。",
+    3
+   ]
+  ],
+  "25/reds": [
+   [
+    "解释纳乌萨黑喜诺为何常可陈年。",
+    "酸度与单宁提供结构，陈年能发展香料、泥土等风味。",
+    1
+   ],
+   [
+    "为什么奈迈阿不同海拔适合不同用途？",
+    "低坡暖，果味熟；高坡凉、保酸，适合为混合添鲜度或做桃红。",
+    2
+   ],
+   [
+    "比较一款有陈年香的纳乌萨和一款优质奈迈阿。",
+    "分别写品种，再对照颜色、酸度、单宁与果味。",
+    2
+   ]
+  ],
+  "25/santorini": [
+   [
+    "解释篮式整枝怎样保护果串。",
+    "枝条紧贴地面，盘起的外围枝条庇护内侧的果串，减少强风伤害。",
+    1
+   ],
+   [
+    "对照 Santorini 干白和 Vinsanto。",
+    "同为阿斯提寇主导，比较鲜果或风干、甜度、橡木发展和高酸。",
+    3
+   ],
+   [
+    "Vinsanto 很甜，为什么仍能保持平衡？",
+    "失水把糖和风味浓缩，主力品种的高酸为甜度提供平衡。",
+    3
+   ]
+  ],
+  "26/labels": [
+   [
+    "为什么 DOCG 和 IGT 两种酒都有可能品质很高？",
+    "酒标表明来源与规则，品质还要看原料、生产选择和杯中表现。",
+    1
+   ],
+   [
+    "比较 Classico、Superiore、Riserva。",
+    "分别写核心来源、特定生产要求、延长熟化。",
+    2
+   ],
+   [
+    "Soave Classico DOC 的两个词分别告诉你什么？",
+    "DOC 是 DOP 下的传统法定称谓。Classico 指核心来源范围。",
+    2
+   ]
+  ],
+  "26/geography": [
+   [
+    "为什么意大利同一纬度的两块园也可能出截然不同的酒？",
+    "海洋缓和、海拔和坡向改变成熟速度，因而影响酸度和果味。",
+    1
+   ],
+   [
+    "比较传统长浸皮大旧桶和温和萃取小新桶的红酒风格。",
+    "沿色泽、单宁、果味和桶香并排写两个可行的例子。",
+    2
+   ],
+   [
+    "从意大利地图找出一个偏内陆丘陵和一个靠海平原。",
+    "例如皮埃蒙特朗格与亚得里亚海附近弗留利平原。",
+    1
+   ]
+  ],
+  "27/northeast": [
+   [
+    "棚架怎样帮助保留健康果实？",
+    "果串悬在叶幕下减轻晒伤，果区通风有助较快干燥。",
+    1
+   ],
+   [
+    "比较上阿迪杰较高坡地与较暖特伦蒂诺谷底的灰皮诺。",
+    "较冷坡地保酸、柑橘及绿果；暖谷底可有更熟的核果和较圆润酒体。",
+    2
+   ],
+   [
+    "酒标写 Collio 或 Friuli Grave，会如何判断典型表现？",
+    "分别想到丘陵和较浓郁的白酒，以及平原和简单果味。",
+    3
+   ]
+  ],
+  "27/soave": [
+   [
+    "为什么索阿韦有些山麓干白能陈年？",
+    "较慢成熟可同时保酸、积累风味，成熟后可能发展杏仁和蜂蜜。",
+    2
+   ],
+   [
+    "比较 Soave Classico 与 Recioto di Soave。",
+    "前者强调传统园址的干白，后者用风干葡萄形成甜白。",
+    2
+   ],
+   [
+    "用两个因素解释威尼托容易做大批量葡萄酒。",
+    "温暖肥沃平原支持成熟与较大供应，平坦地形便于机械化。",
+    1
+   ]
+  ],
+  "27/valpolicella": [
+   [
+    "解释风干为什么能让 Amarone 酒精高、酒体饱满。",
+    "失水浓缩糖和风味，接近发酵至干使糖转化为酒精。",
+    2
+   ],
+   [
+    "比较 Amarone、Recioto、Ripasso 与普通 Valpolicella。",
+    "先分原料，再分发酵程度及是否用果皮做再发酵。",
+    3
+   ],
+   [
+    "从葡萄园到酒庄解释 Amarone 为什么可能较贵。",
+    "选健康果、风干空间和管理、失水后少出汁、较长熟化都可能增加每瓶成本。",
+    2
+   ]
+  ],
+  "27/nebbiolo": [
+   [
+    "内比奥罗颜色浅，为什么仍能强劲耐陈？",
+    "颜色与单宁是两条指标。内比奥罗高酸高单宁，集中风味随熟化发展。",
+    1
+   ],
+   [
+    "用园址、成熟和最低熟化对比 Barolo 与 Barbaresco。",
+    "两者用同品种。典型 Barbaresco 地势较低、较早成熟。各写熟化总月份和木桶月份。",
+    2
+   ],
+   [
+    "闻到红樱桃和花香时，如何把内比奥罗和较轻盈的红酒对照？",
+    "用酸、单宁和余味的结构证据支持判断，香气也要写出具体词。",
+    1
+   ]
+  ],
+  "27/piemonte-varieties": [
+   [
+    "为什么多姿桃可用于部分更凉的地块？",
+    "较内比奥罗和巴贝拉早熟，在生长季热量有限时较易成熟。",
+    1
+   ],
+   [
+    "用酸度、单宁和果味比较巴贝拉与多姿桃。",
+    "巴贝拉高酸、单宁较低、红樱桃，多姿桃中酸且单宁较高，可有黑李子。",
+    1
+   ],
+   [
+    "Gavi 为什么常采用不锈钢控温发酵？",
+    "柯蒂斯以鲜果、花香和高酸见长。控温和惰性容器有助保留清新果香。",
+    2
+   ]
+  ]
+ },
+ "references": {
+  "25": [
+   [
+    "Santorini PDO 与篮式整枝",
+    "https://winesofgreece.org/pdo/pdo-santorini/"
+   ],
+   [
+    "欧盟官方公报 · Santorini PDO / Vinsanto",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52022XC0331%2803%29"
+   ],
+   [
+    "Wines of Greece · 纳乌萨",
+    "https://winesofgreece.org/pdo/pdo-naoussa/"
+   ],
+   [
+    "Wines of Greece · 奈迈阿",
+    "https://winesofgreece.org/pdo/pdo-nemea/"
+   ],
+   [
+    "UNESCO · 格鲁吉亚 Qvevri 酿酒技艺",
+    "https://ich.unesco.org/en/RL/ancient-georgian-traditional-qvevri-wine-making-method-00870"
+   ]
+  ],
+  "26": [
+   [
+    "意大利农业部 · DOP、IGP 与传统名称",
+    "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/395?YY=2024"
+   ]
+  ],
+  "27": [
+   [
+    "索阿韦协会 · 生产规则",
+    "https://www.ilsoave.com/en/regulations/"
+   ],
+   [
+    "瓦尔波利切拉协会 · Ripasso",
+    "https://www.consorziovalpolicella.it/en/types-of-wines/valpolicella-ripasso-doc/"
+   ],
+   [
+    "朗格协会 · 巴罗洛生产规范",
+    "https://www.langhevini.it/wp-content/uploads/2019/05/Disciplinare-BAROLO-EN.pdf"
+   ],
+   [
+    "朗格协会 · 巴巴莱斯科生产规范",
+    "https://www.langhevini.it/wp-content/uploads/2019/05/DOCG-Barbaresco-.pdf"
+   ],
+   [
+    "加维协会 · Gavi / Cortese di Gavi 规范",
+    "https://www.consorziogavi.com/wp-content/uploads/disciplinare-Gavi.pdf"
+   ]
+  ]
+ }
+}

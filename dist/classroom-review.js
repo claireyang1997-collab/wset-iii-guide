@@ -57,8 +57,9 @@ const classroomCases = [
   },
   {
     key: 'sauternes', question: '6/sauternes-conditions-price', title: '苏玳｜自然条件与高价分别作答',
-    answer: 'a）湿润晨雾利于灰葡萄孢感染成熟果实，随后干燥天气有助限制腐烂并让果粒失水，浓缩糖分和风味。b）适合贵腐的果实供应有限，在有需求时稀缺性可支持较高售价。贵腐程度不一，需要多次入园手采，增加人工。果实失水降低出汁率，投入由更少成酒分摊，推高每瓶成本。',
-    focus: '原题 a、b 共 6 分，材料未给出分题配分。先让两问都有答案。若还需扩展价格，可选高糖酒醪的发酵监控，或实际采用的小橡木桶发酵、熟化，逐项说明成本来源。上述参考写法是练习示例。',
+    answer: 'a）秋季湿润晨雾利于灰葡萄孢感染成熟果实，随后晴朗干燥的天气有助限制腐烂并让果粒失水，浓缩糖分和风味。b）贵腐发展不均匀，需要多次入园手采并严格分拣，增加人工。果实失水后出汁率低，投入由更少成酒分摊，推高每瓶成本。若使用新橡木桶熟化，还会增加桶材、仓储和资金占用。适合贵腐的果实供应受年份限制，在有需求时稀缺性也能支撑较高售价。',
+    focus: '原题 a、b 合计 6 分。先覆盖两小问。自然条件答到贵腐与浓缩。价格题每一点写到具体结果，例如失水 → 每公斤出汁量减少 → 每瓶成本上升。',
+    source: '11 月 28 日 15:56 录音 00:29:37–00:30:57',
     href: '#workbook/6/wb-price-method-6'
   }
 ];
@@ -71,6 +72,7 @@ function classroomQuestionReview(session, id) {
     ${item.draft ? '<p><strong>常见短答</strong>　' + safe(item.draft) + '</p>' : ''}
     <p><strong>参考作答</strong>　${safe(item.answer)}</p>
     <p><strong>答题检查</strong>　${safe(item.focus)}</p>
+    ${item.source ? '<p class="fine">来源 · ' + safe(item.source) + '</p>' : ''}
     <p><a href="#practice/classroom/answering">回看审题与选点 →</a>
       ${item.key === 'sauternes' ? ' · <a href="' + item.href + '">打开苏玳价格逻辑图 →</a>' : ''}</p>
   </details>`;
@@ -88,17 +90,96 @@ function methodTerms(terms) {
   ).join('')}</dl>`;
 }
 
+function classroomNov28Exercises() {
+  return `<section class="method-section" id="nov28-exercises" aria-labelledby="nov28-exercises-title">
+    <h3 id="nov28-exercises-title">11 月 28 日课堂讲评练习</h3>
+    ${practiceSourceBadge('classroom')}
+    <p>题意和参考作答根据课堂讲评整理。萨维涅尔对应练习册第 12 页第 7 题。先写一版，再展开参考作答逐条核对。作答保存在当前浏览器。</p>
+    <p class="method-note">本批补充练习的原题页和评分细则待补。<a href="#workbook/6/classroom-sauternes">苏玳讲评见第六课原题 →</a></p>
+    ${classroomNov28.map(group => `<section class="classroom-exercise-group">
+      <h4>${safe(group.title)}</h4>
+      ${group.exercises.map(item => `<details class="practice-resource lesson-review-case" id="nov28-${item.id}">
+        <summary><strong>${safe(item.title)}</strong></summary>
+        <p>${safe(item.prompt)}</p>
+        <form class="classroom-exercise-form" data-classroom-exercise>
+          ${workbookField('classroom-nov28-' + item.id, '我的作答').replace(' data-note=', ' data-workbook-note data-note=')}
+          <button type="submit" class="primary">保存本题</button>
+          <small role="status" data-classroom-status>${read(notesKey('workbook-classroom-nov28-' + item.id), '').trim() ? '已恢复当前浏览器中的作答。' : '填写后自动保存。'}</small>
+        </form>
+        <details class="classroom-exercise-answer">
+          <summary>展开参考作答</summary>
+          <ul>${item.answer.map(point => `<li>${safe(point)}</li>`).join('')}</ul>
+          <p><strong>答题检查</strong>　${safe(item.check)}</p>
+        </details>
+        <p class="fine">来源 · 11 月 28 日 ${safe(item.source)}</p>
+        <p>${item.reading ? `<a href="#read/${item.reading}">回看课本正文 →</a>` : ''}${item.related ? `${item.reading ? ' · ' : ''}<a href="${item.related[0].startsWith('#') ? item.related[0] : '#read/' + item.related[0]}">${safe(item.related[1])} →</a>` : ''}</p>
+      </details>`).join('')}
+    </section>`).join('')}
+  </section>`;
+}
+
+function bindClassroomExercises() {
+  for (const form of document.querySelectorAll('[data-classroom-exercise]')) {
+    const field = form.querySelector('textarea');
+    const status = form.querySelector('[data-classroom-status]');
+    const persist = message => {
+      const ok = save(notesKey(field.dataset.note), field.value);
+      status.textContent = ok ? message : '保存失败，输入仍在。可重试或复制备份。';
+    };
+    field.addEventListener('input', () => persist('已自动保存。'));
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      persist('本题已保存。');
+    });
+  }
+}
+
 function classroomTips() {
   return `<div class="method-page">
     <header class="method-intro">
       <h2>老师线下 Tips</h2>
       <p>把题目拆开，每一点都答到它问的结果。</p>
       <nav class="method-jumps" aria-label="答题方法">
+        <a href="#practice/classroom/nov28-exercises">11 月 28 日讲评练习</a>
+        <a href="#practice/classroom/nov28-method">葡萄园与酒庄答题框架</a>
         <a href="#practice/classroom/answering">审题与选点</a>
         <a href="#practice/classroom/logic">三级因果链</a>
         <a href="#practice/classroom/price">价格题</a>
       </nav>
     </header>
+    ${classroomNov28Exercises()}
+    <section class="method-section" id="nov28-method" aria-labelledby="nov28-method-title">
+      <h3 id="nov28-method-title">从葡萄园到酒庄找答题依据</h3>
+      <p>先圈「风格」「品质」「价格」或「自然因素」等范围词。用下表找候选要点，再逐条写「条件或做法 → 发生的变化 → 题目问的结果」。</p>
+      <div class="method-lanes">
+        <div class="method-lane">
+          <h4>葡萄园</h4>
+          ${methodTerms([
+            ['自然条件','品种、气候和天气、土壤、海拔、临河或海洋影响、坡向。'],
+            ['栽培采收','整形、修剪和搭架，天气风险和病虫害管理，采收时间、方式及选果。']
+          ])}
+        </div>
+        <div class="method-lane">
+          <h4>酒庄</h4>
+          ${methodTerms([
+            ['发酵前','分拣、调整葡萄醪、除梗和破碎、白酒浸皮和压榨。'],
+            ['发酵中','温度、酵母、容器，红酒的酒帽管理，发酵完成或停酵。'],
+            ['发酵后','苹果酸–乳酸转化、熟化时间和容器、混合。'],
+            ['装瓶前','澄清与稳定。按题意选沉淀、下胶、过滤，或酒石、微生物和氧气管理。']
+          ])}
+        </div>
+      </div>
+      ${methodTerms([
+        ['风格题','落到酸度、甜度、酒精、酒体、单宁或具体香气。只问自然因素时，可写凉爽气候有助保酸，余糖由发酵决定的内容留给酿造小问。'],
+        ['品质题','落到葡萄健康度、果味浓度、平衡、余味或复杂度。朝阳坡促进成熟，可进一步写成熟果味如何与酸度配合。'],
+        ['价格题','落到单位成本、可售酒量，或有需求时的溢价。写手采时说明人工，写贵腐时说明出汁率。'],
+        ['比较题','按同一维度并排写两款酒。分值较小的小问先写最相关的独立理由，再把时间留给其余小问。']
+      ])}
+      <p class="method-note">来源 · 11 月 28 日课堂照片 246、247；15:56 录音 00:51:16–00:52:16。<a href="#practice/classroom/nov28-savennieres">用萨维涅尔练一遍 →</a></p>
+      <h4>考场时间</h4>
+      <p>理论共 120 分钟，50 道单选、4 道简答，两个部分均须达到 55%。课堂建议用 30–40 分钟完成单选，留至少 80 分钟给简答，平均每道大题约 20 分钟。先看分值，确保每个小问都有作答。</p>
+      <p class="method-note">来源 · 课堂照片 248 与 09:36 录音开头。<a href="https://www.wsetglobal.com/media/4953/level-3-award-in-wines-specification.pdf" target="_blank" rel="noopener">WSET 考试规范 ↗</a> · <a href="#tasting/nov28-tasting">回看盲品讲评 →</a></p>
+    </section>
     <section class="method-section" id="answering" aria-labelledby="answering-title">
       <h3 id="answering-title">审题与选点</h3>
       ${methodFlow('审题顺序', [
@@ -213,6 +294,7 @@ function tastingView() {
         <a href="#tasting/sat">四步品鉴</a>
         <a href="#tasting/aromas">三类香气</a>
         <a href="#tasting/blic">BLIC 与陈年</a>
+        <a href="#tasting/nov28-tasting">11 月 28 日品鉴讲评</a>
       </nav>
     </header>
     <section class="method-section" id="charts" aria-labelledby="charts-title">
@@ -262,6 +344,30 @@ function tastingView() {
         ['看以后','结合果味浓度与结构，判断再存放是否有机会发展出更多层次。'],
         ['写结论','如果已经适饮，再说明是否适合继续陈年。']
       ])}
+    </section>
+    <section class="method-section" id="nov28-tasting" aria-labelledby="nov28-tasting-title">
+      <h2 id="nov28-tasting-title">11 月 28 日品鉴讲评</h2>
+      <h3 class="method-subheading">盲品记录怎么写</h3>
+      ${methodTerms([
+        ['颜色','先选深浅，再选色调。例如「浅柠檬色」。在白底看杯中颜色，按所用 SAT 表的词写。'],
+        ['香气与风味','写辨认得到的具体对象，如青柠、西柚或百香果。橡木桶是容器，杯中闻到的香草、丁香或烟熏可以写作香气。先闻净度、浓度和香气，再按表填写发展程度。'],
+        ['结构','分别判断甜度、酸度、酒精和酒体。闻到甜熟的果香时，仍要用口中甜味判断残糖。高酸的酒也可能因为甜度或酒泥质感而显得圆润。'],
+        ['质量和适饮','先写质量等级，再用 BLIC 分别找证据。余味记还能尝到的风味和持续多久。判断继续陈年时，回看果味、结构和已经出现的发展特征。']
+      ])}
+      <p class="method-note">来源 · 09:36 录音 00:00–00:20、00:58:49 起。<a href="#tasting/charts">打开中文 SAT 表 →</a></p>
+      <h3 class="method-subheading">课堂样品的对照线索</h3>
+      ${methodTerms([
+        ['马尔堡与桑塞尔长相思','对照马尔堡样品较明显的百香果与草本气息，以及桑塞尔样品的柑橘和较克制的果香。两款各写具体香气，再比较浓度。'],
+        ['密斯卡岱 Sur Lie','用酸度和质感两栏记录清爽、带圆润感的表现，再判断有无酵母气息。'],
+        ['摩泽尔半甜与莱茵高干型雷司令','对照残糖、酒精与酒体，摩泽尔样品的青柠和白花、莱茵高样品的成熟核果可作为风味线索。'],
+        ['阿尔萨斯 SGN 琼瑶浆','用荔枝和玫瑰记录品种香，用杏干、桃干、蜂蜜记贵腐或发展特征。低酒精和饱满酒体可以同时出现。'],
+        ['下海湾阿尔巴利诺','桃、成熟苹果和白花是课堂样品线索。注意高酸带来的唾液分泌，以及余味中桃的风味可以持续多久。'],
+        ['杜罗河干红','用成熟黑果、紫罗兰及丁香或烟熏记录不同层次，再分别记录单宁的量与触感。']
+      ])}
+      <p class="method-note">样品讨论见 09:36 录音 00:08:59–00:33:37、00:44–00:59；14:04 录音 00:16:51–00:30:38、00:44:45–00:58、01:12:53–01:20:07；15:56 录音 00:33–00:39。</p>
+      <h3 class="method-subheading">盲品考试</h3>
+      <p>30 分钟内完成一红一白两款静止葡萄酒的描述和评估，两杯合计达到 55% 即可通过品鉴部分。按 SAT 写出杯中证据，最后检查每一栏是否已填。</p>
+      <p class="method-note">来源 · 课堂照片 248。<a href="https://www.wsetglobal.com/media/4953/level-3-award-in-wines-specification.pdf" target="_blank" rel="noopener">WSET 考试规范 ↗</a> · <a href="#practice/classroom/nov28-exercises">回到课堂讲评练习 →</a></p>
     </section>
   </main>`;
 }

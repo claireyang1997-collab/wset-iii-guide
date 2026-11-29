@@ -146,3 +146,24 @@
 }
 @media(max-width:700px){.tasting-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.tasting-observations{grid-template-columns:1fr}}
+
+.practice-classroom-link a{color:var(--wine);text-decoration:underline;text-underline-offset:3px}
+.classroom-exercise-group{margin-top:24px}
+.classroom-exercise-group > h4{font-size:1.1rem;margin:0 0 9px}
+.classroom-exercise-group > details + details{margin-top:8px}
+.classroom-exercise-group .practice-resource{display:block}
+.classroom-exercise-form{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}
+.classroom-exercise-form .wb-field{flex-basis:100%;min-width:0}
+.classroom-exercise-form textarea{min-height:5.5rem;width:100%;box-sizing:border-box}
+.classroom-exercise-answer{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+.classroom-exercise-answer > summary{color:var(--wine);font-weight:600}
+.classroom-exercise-answer ul{margin-bottom:0;padding-inline-start:1.4em}
+.classroom-exercise-answer li + li{margin-top:.45em}
+#nov28-method .method-lanes{align-items:start}
+#nov28-exercises .method-note a,#nov28-method .method-note a,#nov28-tasting .method-note a{
+ color:var(--wine);text-decoration:underline;text-underline-offset:3px
+}
+@media(max-width:480px){
+ #nov28-method > .method-terms,#nov28-tasting .method-terms{grid-template-columns:minmax(0,1fr)}
+ .classroom-exercise-group .practice-resource{padding:16px}
+}

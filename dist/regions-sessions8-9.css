@@ -132,3 +132,8 @@
   grid-template-columns: minmax(0, 1fr);
  }
 }
+
+.book-reading :is(#s89-s12-greece-map,#s89-s12-italy-map,#s89-s12-piemonte-map){
+ max-width:470px;
+ margin-inline:auto;
+}
