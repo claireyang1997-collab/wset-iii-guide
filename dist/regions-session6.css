@@ -207,12 +207,9 @@
 .s5-figure:is(#s6fig-cru-bourgeois,#s6fig-graves-labels) .s5-figure-heading{min-height:48px;align-items:flex-start}
 .s5-figure:is(#s6fig-cru-bourgeois,#s6fig-graves-labels) .s5-image-link{height:320px;background:transparent;display:flex;align-items:center;justify-content:center}
 .s5-figure:is(#s6fig-cru-bourgeois,#s6fig-graves-labels) img{width:100%;height:100%;max-height:none;object-fit:contain}
-#s6fig-botrytis-picking{width:100%;max-width:360px;justify-self:start}
-#s6fig-botrytis-picking img{width:100%;height:auto;max-height:none;object-fit:contain}
 @media(max-width:600px){
  .s5-figures:has(>#s6fig-cru-bourgeois):has(>#s6fig-graves-labels),
  .s5-figures:has(>#s6fig-sauternes-map):has(>#s6fig-sweet-label){gap:14px}
  .s5-figure:is(#s6fig-cru-bourgeois,#s6fig-graves-labels) .s5-image-link{height:280px}
  .s5-figure:is(#s6fig-sauternes-map,#s6fig-sweet-label) .s5-figure-heading{min-height:48px;align-items:flex-start}
- #s6fig-botrytis-picking{max-width:300px}
 }

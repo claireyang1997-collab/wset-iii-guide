@@ -782,9 +782,6 @@ const regionsSession6={
       "最佳酒款可在桶中发酵、熟化，教材举最长达三年；新桶和长时间占用资金继续增加成本。成酒常高酒精、甜，高酸平衡，带贵腐杏子／柑橘皮和橡木烤面包、香草，最佳酒有很长陈年潜力。",
       "低出汁率以外，贵腐发展不均、反复手采和剔除不健康果也降低可用量；若采用新桶、较长熟化，还会增加材料、仓储和资金占用。酒庄声誉、列级、需求与稀缺性也可影响售价，须与实际生产成本分开。"
      ],
-     "figures": [
-      "botrytis-picking"
-     ],
      "conclusion": [
       "贵腐发展的速度不一致，采收者往往要多次进入葡萄园，逐串或逐粒挑选。失水后的葡萄出汁少，却需要更多人工。",
       "再加上天气风险、橡木桶和熟化时间，这些投入共同解释了优质苏玳甜酒为什么生产成本较高。"
@@ -1273,23 +1270,6 @@ const regionsSession6={
    "src": "assets/s6-gravel-supplied-20261104.jpg",
    "width": 1638,
    "height": 2048
-  },
-  {
-   "id": "botrytis-picking",
-   "sourceId": "301",
-   "box": [
-    546,
-    690,
-    988,
-    1280
-   ],
-   "title": "苏玳选择性采收",
-   "caption": "贵腐发展速度不同，采收者需要多次进入葡萄园，挑出状态合适的果实。人工反复挑选，加上葡萄失水后出汁少，使生产成本提高。",
-   "kind": "photo",
-   "src": "assets/s6-botrytis-picking-supplied-20261105.jpg",
-   "width": 1197,
-   "height": 1600,
-   "sourceNote": "用户2026-11-05提供的替换图片；完整保留画面。"
   },
   {
    "id": "southwest-map",
@@ -2121,7 +2101,7 @@ const regionsSession6={
     "13/sweet-white",
     "13/classifications"
    ],
-   "visual": "图13.3选择性人工采摘裁出主体",
+   "visual": "图13.3的分次人工采摘要点见正文「为什么需要人工分次选择？」",
    "status": "integrated"
   },
   {
