@@ -1,0 +1,59 @@
+.answer-page{max-width:1020px;padding-bottom:64px}
+.answer-intro{margin-bottom:21px}
+.answer-intro p{color:var(--muted);margin:8px 0 0}
+.answer-method{border-block:1px solid var(--line);padding:14px 0 16px}
+.answer-method dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 20px;margin:0}
+.answer-method dt{font-weight:670}
+.answer-method dd{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+.answer-method p{margin:14px 0 3px;font-size:.9rem}
+.answer-method small,.answer-source{font-size:.84rem;color:var(--muted)}
+.answer-page a,.answer-empty button{color:var(--wine);text-decoration:underline;text-underline-offset:3px}
+.answer-library{margin:30px 0 0;scroll-margin-top:96px}
+.answer-library h2{font-size:clamp(24px,4vw,32px);margin:0 0 14px}
+.answer-filters{display:grid;grid-template-columns:minmax(180px,2fr) minmax(75px,.7fr) minmax(75px,.7fr) minmax(115px,1.25fr);gap:10px}
+.answer-filters label{display:grid;gap:5px;min-width:0;font-size:.84rem}
+.answer-filters :is(input,select){font:inherit;box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--line);border-radius:5px;padding:9px;background:var(--white);color:var(--ink);min-height:42px}
+.answer-count{font-size:.85rem;color:var(--muted);margin:12px 0 8px}
+.answer-list{display:grid;gap:8px}
+.answer-card{border:1px solid var(--line);border-radius:7px;background:var(--white);scroll-margin-top:102px}
+.answer-page [hidden]{display:none}
+.answer-card>summary{display:grid;grid-template-columns:6.9rem minmax(0,1fr) 1rem;align-items:center;gap:12px;cursor:pointer;list-style:none;padding:14px 16px}
+.answer-card>summary::-webkit-details-marker{display:none}
+.answer-card>summary::after{content:'+';color:var(--wine);font-size:1.2rem;line-height:1;text-align:center}
+.answer-card[open]>summary::after{content:'−'}
+.answer-card[open]>summary{border-bottom:1px solid var(--line)}
+.answer-meta{display:grid;gap:3px;color:var(--wine);font-size:.92rem;font-weight:650}
+.answer-meta small{color:var(--muted);font-weight:500;font-size:.78rem}
+.answer-card>summary strong{font-weight:650;line-height:1.5}
+.answer-card-body{padding:0 16px 14px}
+.answer-subquestions{padding-inline-start:1.3rem;font-size:.93rem}
+.answer-subquestions li+li{margin-top:4px}
+.answer-draft,.answer-model{margin-top:12px;border:1px solid var(--line);border-radius:5px;padding:10px 12px}
+.answer-draft>summary,.answer-model>summary,.answer-history>summary{cursor:pointer}
+.answer-model{background:#f1eee4}
+.answer-model>summary{color:var(--wine);font-weight:670}
+.answer-draft form{margin-top:8px}
+.answer-draft form>label{display:block;font-size:.87rem;margin-bottom:4px}
+.answer-draft textarea{min-height:80px;width:100%;box-sizing:border-box;font:inherit;line-height:1.55;border:1px solid var(--line);border-radius:4px;background:var(--white);padding:8px;resize:vertical}
+.answer-save{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:7px}
+.answer-save .primary{padding:7px 14px;font-size:.85rem}
+.answer-points{list-style:none;padding:0;margin:10px 0 0}
+.answer-points li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:8px;align-items:start}
+.answer-points li+li{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.answer-points p{margin:0;line-height:1.65}
+.answer-point-mark{font-size:.81rem;color:var(--wine);font-weight:650;padding-top:.18em}
+.answer-part h3{margin:12px 0 0;font-size:.97rem}
+.answer-part+.answer-part{margin-top:16px;border-top:1px solid var(--line)}
+.answer-source{margin:10px 0 0}
+.answer-empty button{font:inherit;border:0;background:transparent;cursor:pointer;padding:4px}
+.answer-history{font-size:.86rem;color:var(--muted);margin-top:24px}
+.answer-history p{white-space:pre-wrap}
+@media(max-width:650px){
+ .answer-method dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .answer-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .answer-card>summary{grid-template-columns:minmax(0,1fr) 1rem;gap:4px 8px;padding:12px}
+ .answer-card>summary::after{grid-column:2;grid-row:1}
+ .answer-card>summary strong{grid-column:1 / -1}
+ .answer-meta{display:flex;align-items:baseline;gap:8px}
+ .answer-card-body{padding-inline:12px}
+}

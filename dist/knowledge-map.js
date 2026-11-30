@@ -1,44 +1,166 @@
-/* A growing curriculum map: reading, self-checks and quiz evidence stay distinct. */
-const knowledgeDraftTopics=new Map(),knowledgeDraftCases=new Map();
-let knowledgeMapFilter={stage:'all',session:'all',state:'all',query:''};
-const knowledgeTopicKey=id=>'wset3-map-topic-'+id;
-const knowledgeCaseKey=id=>'wset3-map-case-'+id;
-function knowledgeRecord(key,fallback){const v=read(key,null);return v&&typeof v==='object'&&!Array.isArray(v)?v:fallback}
-function knowledgeTopicRecord(id){const r=knowledgeDraftTopics.get(id)||knowledgeRecord(knowledgeTopicKey(id),{});return {answer:typeof r.answer==='string'?r.answer:'',checks:r.checks&&typeof r.checks==='object'?r.checks:{},verified:r.verified===true,fingerprint:r.fingerprint||'',savedAt:r.savedAt||null}}
-function knowledgeTopicFingerprint(record){return JSON.stringify([record.answer,...['explain','compare','apply'].map(id=>record.checks[id]===true)])}
-function knowledgeTopicState(id,record=knowledgeTopicRecord(id)){const all=record.answer.trim()&&['explain','compare','apply'].every(id=>record.checks[id]===true);return record.verified&&all&&record.fingerprint===knowledgeTopicFingerprint(record)?'checked':record.answer.trim()||Object.values(record.checks).some(Boolean)?'working':'unassessed'}
-function saveKnowledgeTopic(id,record,verify=false){if(!knowledgeTopics.some(t=>t.id===id)||!record||typeof record.answer!=='string'||!record.checks)return false;const clean={answer:record.answer,checks:Object.fromEntries(['explain','compare','apply'].map(k=>[k,record.checks[k]===true])),verified:false,savedAt:Date.now()};clean.verified=!!(verify&&clean.answer.trim()&&Object.values(clean.checks).every(Boolean));clean.fingerprint=knowledgeTopicFingerprint(clean);const ok=save(knowledgeTopicKey(id),clean);if(ok)knowledgeDraftTopics.delete(id);else knowledgeDraftTopics.set(id,{...clean,verified:false});return ok}
-function knowledgeIsRead(topic){return Array.isArray(topic.bookUnits)&&topic.bookUnits.length>0&&topic.bookUnits.every(key=>bookDone().includes(key))}
-function knowledgeTopicHref(topic){return topic.href||(topic.session===1?'#lesson/'+topic.unit:'#session'+topic.session+'/'+topic.unit)}
-function knowledgeQuizEvidence(topic){const linked=topic.quiz?(Array.isArray(topic.quiz)?topic.quiz:[topic.quiz]):[];let answered=0,correct=0,wrong=0;for(const q of linked){const list=q.session===1?questions:q.session===2?s2Checks:[],answers=read(q.session===1?'wset3-answers':'wset3-session'+q.session+'-answers',{}),item=list[q.index],a=answers&&answers[q.index];if(item&&Number.isInteger(a)&&a>=0&&a<(q.session===1?item.options.length:item.o.length)){answered++;if(a===(q.session===1?item.correct:item.a))correct++;else wrong++;}}return {total:linked.length,answered,correct,wrong,href:linked.length?(topic.session===1?'#quiz':topic.session===2?'#session2quiz':''):''}}
-function knowledgeCaseRecord(id){const r=knowledgeDraftCases.get(id)||knowledgeRecord(knowledgeCaseKey(id),{});return {answers:r.answers&&typeof r.answers==='object'?r.answers:{},checks:r.checks&&typeof r.checks==='object'?r.checks:{},verified:r.verified===true,fingerprint:r.fingerprint||''}}
-function knowledgeCaseFingerprint(item,record){return JSON.stringify(item.stages.map(s=>[typeof record.answers[s.id]==='string'?record.answers[s.id]:'',record.checks[s.id]===true]))}
-function knowledgeCaseState(item,record=knowledgeCaseRecord(item.id)){const all=item.stages.every(s=>typeof record.answers[s.id]==='string'&&record.answers[s.id].trim()&&record.checks[s.id]===true);return record.verified&&all&&record.fingerprint===knowledgeCaseFingerprint(item,record)?'checked':item.stages.some(s=>record.answers[s.id]?.trim?.()||record.checks[s.id])?'working':'unassessed'}
-function saveKnowledgeCase(id,record,verify=false){const item=knowledgeCases.find(c=>c.id===id);if(!item||!record?.answers||!record?.checks)return false;const clean={answers:{},checks:{},verified:false,savedAt:Date.now()};for(const s of item.stages){clean.answers[s.id]=typeof record.answers[s.id]==='string'?record.answers[s.id]:'';clean.checks[s.id]=record.checks[s.id]===true;}clean.verified=!!(verify&&item.stages.every(s=>clean.answers[s.id].trim()&&clean.checks[s.id]));clean.fingerprint=knowledgeCaseFingerprint(item,clean);const ok=save(knowledgeCaseKey(id),clean);if(ok)knowledgeDraftCases.delete(id);else knowledgeDraftCases.set(id,{...clean,verified:false});return ok}
-function knowledgeGaps(){const gaps=[];for(const t of knowledgeTopics){const state=knowledgeTopicState(t.id),e=knowledgeQuizEvidence(t);if(e.wrong)gaps.push({type:'quiz',topic:t.id,text:t.title+'：小测有错题。'});if(state==='checked')for(const id of t.requires){const p=knowledgeTopics.find(x=>x.id===id);if(p&&knowledgeTopicState(id)!=='checked')gaps.push({type:'prerequisite',topic:p.id,text:'「'+t.title+'」的前置主题「'+p.title+'」待自查。'});}}
- for(const c of knowledgeCases)if(c.topics.every(id=>knowledgeTopicState(id)==='checked')&&knowledgeCaseState(c)!=='checked')gaps.push({type:'connection',case:c.id,text:'「'+c.title+'」的跨主题推理待自查。'});
- return gaps;
+const knowledgeAnswerTypes = ['列举', '描述', '解释', '比较', '综合'];
+
+function knowledgeQuestionParts(item) {
+  return item.parts || [{question: item.question, points: item.points}];
 }
-function knowledgeNext(){const gaps=knowledgeGaps(),first=gaps.find(g=>g.topic);if(first)return knowledgeTopics.find(t=>t.id===first.topic);return knowledgeTopics.find(t=>knowledgeTopicState(t.id)!=='checked'&&knowledgeIsRead(t))||knowledgeTopics.find(t=>knowledgeTopicState(t.id)!=='checked')||null}
-function knowledgeStats(){return {total:knowledgeTopics.length,checked:knowledgeTopics.filter(t=>knowledgeTopicState(t.id)==='checked').length,read:knowledgeTopics.filter(knowledgeIsRead).length,cases:knowledgeCases.filter(c=>knowledgeCaseState(c)==='checked').length}}
-function knowledgeStateLabel(state){return {unassessed:'待自查',working:'自查中',checked:'自查通过'}[state]}
-function knowledgeTopicCard(t){const state=knowledgeTopicState(t.id),e=knowledgeQuizEvidence(t);return `<article class="km-topic" data-km-topic="${t.id}" data-status="${state}"><div class="km-topic-head"><small>第 ${t.chapters.join('、')} 章 · ${knowledgeIsRead(t)?'已读':'未读'}</small><h3>${t.title}</h3></div><div class="km-topic-badges"><span class="km-status" data-status="${state}">${knowledgeStateLabel(state)}</span><span class="km-evidence ${e.wrong?'has-gap':''}">${e.wrong?'小测有错题':e.answered?'小测 '+e.correct+'/'+e.answered+' 正确':e.total?'小测未作答':'暂无关联小测'}</span></div><p class="km-topic-summary">${t.summary}</p><div class="km-dependencies">${t.requires.length?'先复习：'+t.requires.map(id=>{const p=knowledgeTopics.find(x=>x.id===id);return p?`<button type="button" data-km-focus="${id}">${p.title} ${knowledgeTopicState(id)==='checked'?'✓':'↗'}</button>`:''}).join(''):'基础主题'}</div><button class="km-open" type="button" data-km-open="${t.id}">展开自查 <span>→</span></button></article>`}
-function knowledgeDiagnosis(){const gaps=knowledgeGaps(),next=knowledgeNext(),unchecked=knowledgeTopics.filter(t=>knowledgeTopicState(t.id)!=='checked').length;return `<h2>待复习</h2><ul class="km-gaps">${gaps.slice(0,4).map(g=>`<li>${g.topic?`<button type="button" data-km-focus="${g.topic}">${g.text}</button>`:`<a href="#case-${g.case}" data-book-jump="case-${g.case}">${g.text}</a>`}</li>`).join('')||`<li>${unchecked?'还有 '+unchecked+' 个主题待自查。':'主题自查已完成，可继续检查跨主题推理。'}</li>`}</ul>${next?`<button class="km-next" type="button" data-km-focus="${next.id}">继续检查：${next.title} →</button>`:`<p class="fine">稍后不看材料再答一次，检查能否独立解释。</p>`}`}
-function knowledgeCaseCard(item){const record=knowledgeCaseRecord(item.id),state=knowledgeCaseState(item,record);return `<details class="km-case" id="case-${item.id}" data-km-case="${item.id}"><summary><strong>${item.title}</strong><span data-km-case-label>${knowledgeStateLabel(state)}</span></summary><div class="km-case-body"><p>${item.context}</p><p class="fine">写全四步，再逐项检查。</p>${item.stages.map(s=>`<label class="km-case-field"><span>${s.label}</span><small>${s.prompt}</small><textarea data-km-case-answer="${s.id}" aria-label="${item.title} · ${s.label}" placeholder="写下这一环怎样影响下一环…">${safe(typeof record.answers[s.id]==='string'?record.answers[s.id]:'')}</textarea></label><details class="km-hint"><summary>思路提示</summary><p>${s.hint}</p></details>`).join('')}<div class="km-case-check">${item.stages.map(s=>`<label><input type="checkbox" data-km-case-check="${s.id}" ${record.checks[s.id]?'checked':''}>能解释${s.label}及适用条件</label>`).join('')}</div><div class="km-pitfall"><strong>容易混淆</strong><ul>${item.pitfalls.map(t=>`<li>${t.replace(/[。；]+$/,'')}。</li>`).join('')}</ul></div><button class="primary km-case-save" type="button" data-km-case-save>保存自查</button><p class="km-case-status" role="status">${state==='checked'?'四步自查通过。':'写全四步并逐项确认后，保存为自查通过。'}</p><div class="km-detail-links">${item.topics.map(id=>{const t=knowledgeTopics.find(t=>t.id===id);return t?`<button type="button" data-km-focus="${id}">${t.title} ↗</button>`:''}).join('')}</div></div></details>`}
-function knowledgeGroups(){const labels={conditions:['自然条件','光、热、水与养分'],vine:['葡萄藤与果实','品种、结构、生理与年周期'],management:['管理选择','根据环境、目标与成本选择管理方法。'],wine:['酿造、风格与价格','原料与工艺 → 风格与品质 → 单位成本与市场售价']};return [...new Set(knowledgeTopics.map(t=>t.stage))].map(stage=>[stage,...(labels[stage]||[stage,'梳理相关主题'])])}
-function knowledgeMapView(){const stats=knowledgeStats();return `<main id="main" class="wrap km-page"><header class="km-header"><div class="eyebrow">SEE THE CONNECTIONS</div><h1 class="page-title">知识地图</h1>${practiceSourceBadge('self')}<p class="fine">自查问题、情境与提示由本站编写；机构练习册原题见“练习与复习”。</p><p>自然条件 → 葡萄变化 → 管理选择 → 酒的表现</p><p class="fine">点“展开自查”：先独立写解释，再看提示，确认能解释、比较和应用后保存。已读和小测另行记录；自查属自评，不自动评分。记录仅存当前浏览器。</p></header><div class="km-stats"><div class="km-stat"><strong>${stats.total}</strong><span>已收录主题</span><small>${stats.read} 个已读</small></div><div class="km-stat"><strong data-km-topic-count>${stats.checked} / ${stats.total}</strong><span>主题自查通过</span><small>解释 · 比较 · 应用</small></div><div class="km-stat"><strong data-km-case-count>${stats.cases} / ${knowledgeCases.length}</strong><span>跨主题推理自查通过</span><small>完整解释四步因果</small></div></div><section class="km-flow"><div class="eyebrow">THE LOGIC OF WINE</div><h2>知识主线</h2><div class="km-stages"><button type="button" class="km-stage" data-km-stage="conditions"><div class="km-stage-art"><img src="assets/climate-editorial.webp" alt="葡萄园山坡、日照与水体的主题插画" loading="lazy"></div><span class="km-stage-num">01 · 自然条件</span><h3>它在哪里生长？</h3><p>气候、天气、地形、土壤<br>决定光、热、水与养分</p></button><button type="button" class="km-stage" data-km-stage="vine"><div class="km-stage-art"><img src="assets/cycle-editorial.webp" alt="葡萄藤生长阶段的主题插画" loading="lazy"></div><span class="km-stage-num">02 · 葡萄藤与果实</span><h3>葡萄会怎样变化？</h3><p>生长、健康、负载与成熟<br>改变糖、酸、风味与单宁</p></button><button type="button" class="km-stage" data-km-stage="management"><div class="km-stage-art"><img src="assets/session2-management.webp" alt="冬季修剪与绿色冠层的主题插画" loading="lazy"></div><span class="km-stage-num">03 · 管理选择</span><h3>种植者为什么这样做？</h3><p>整枝、修剪、冠层与采收<br>回应环境、目标与成本</p></button><button type="button" class="km-stage" data-km-stage="connections"><div class="km-stage-art">${knowledgeGlass()}</div><span class="km-stage-num">04 · 酒的表现</span><h3>最终带来什么结果？</h3><p>风格、品质潜力与成本<br>用情境练习连起前三步</p></button></div><div class="km-flow-notes"><p class="km-management-note"><strong>管理 → 葡萄藤与果实</strong><span>调整受光、供水、长势与健康，进而影响成熟。</span></p><p class="km-wine-note"><strong>酿造与陈年 → 酒的表现</strong><span>也会影响最终风格与品质。</span></p></div><p class="fine">点击前三幅图筛选主题，第四幅图进入跨主题推理。</p></section><section class="km-diagnosis" aria-label="复习建议">${knowledgeDiagnosis()}</section><section id="knowledge-library" class="km-library"><div class="km-toolbar"><input class="km-search" type="search" aria-label="搜索知识主题" placeholder="搜索主题、术语或关键词…" value="${safe(knowledgeMapFilter.query)}"><select class="km-session-filter" aria-label="按课本章节筛选"><option value="all">全部章节</option>${[...new Set(knowledgeTopics.map(t=>t.chapter))].sort((a,b)=>a-b).map(n=>`<option value="${n}" ${knowledgeMapFilter.session===String(n)?'selected':''}>第 ${n} 章</option>`).join('')}</select><select class="km-state-filter" aria-label="按自查状态筛选"><option value="all">全部自查状态</option>${[['unassessed','待自查'],['working','自查中'],['checked','自查通过'],['gaps','小测有错题或前置待查']].map(([v,t])=>`<option value="${v}" ${knowledgeMapFilter.state===v?'selected':''}>${t}</option>`).join('')}</select><button class="km-filter-clear" type="button" data-km-reset>显示全部主题</button></div><p class="km-results" aria-live="polite"></p><div class="km-topic-groups">${knowledgeGroups().map(([stage,title,desc])=>`<section class="km-group" data-group="${stage}"><h2>${title}</h2><p>${desc}</p><div class="km-topics">${knowledgeTopics.filter(t=>t.stage===stage).map(knowledgeTopicCard).join('')}</div></section>`).join('')}</div><p class="km-empty" hidden>无匹配主题，请调整搜索或筛选。</p></section><section id="knowledge-connections" class="km-connections"><div class="eyebrow">TEST THE CONNECTIONS</div><h2>跨主题推理</h2><p>不看材料，写出完整因果链，再展开提示检查。</p><div class="km-cases">${knowledgeCases.map(knowledgeCaseCard).join('')}</div></section><section class="km-roadmap"><div class="eyebrow">A GROWING MAP</div><h2>酿造与后续课程</h2><div class="km-future">${knowledgeFuture.map(f=>`<article><small>${f.status||'尚未收录'}</small><h3>${f.title}</h3><p>${f.summary}</p>${f.href?`<a href="${f.href}">进入章节 →</a>`:''}</article>`).join('')}</div><p class="fine">当前已收录${knowledgeTopics.length}个自编自查主题，覆盖第4–11、13–16章；后续未收录的产区与品鉴专题不计入当前进度。</p></section><dialog class="km-detail-dialog" id="knowledge-dialog" aria-labelledby="knowledge-dialog-title"><div class="km-dialog-top"><h2 id="knowledge-dialog-title"></h2><button type="button" data-km-close aria-label="关闭知识自查">×</button></div><div class="km-dialog-body"></div></dialog></main>`}
-function knowledgeGlass(){return `<svg viewBox="0 0 240 150" role="img" aria-label="酒杯图解：酸度、酒精、风味和结构共同构成酒的表现"><g fill="none" stroke="#743d49" stroke-width="2"><path d="M88 20h64l-5 46c-3 20-16 28-27 28s-24-8-27-28z" fill="#f9f4e9"/><path d="M94 60h52l-1 8c-3 17-14 24-25 24s-22-7-25-24z" fill="#b57883" stroke="none"/><path d="M120 94v33m-24 2h48"/><path d="M32 40h43m91 0h42M28 90h43m98 0h43" stroke="#a0aa85" stroke-dasharray="3 3"/></g><g font-family="sans-serif" font-size="12" fill="#586246"><text x="28" y="31">酸度</text><text x="177" y="31">酒精</text><text x="25" y="112">风味</text><text x="177" y="112">结构</text></g></svg>`}
-function applyKnowledgeFilters(){let count=0;for(const card of document.querySelectorAll('[data-km-topic]')){const t=knowledgeTopics.find(t=>t.id===card.dataset.kmTopic),state=knowledgeTopicState(t.id),gaps=knowledgeQuizEvidence(t).wrong||t.requires.some(id=>knowledgeTopicState(id)!=='checked');const text=[t.title,t.summary,...t.checks.map(c=>c.question)].join(' ').toLowerCase();card.hidden=!((knowledgeMapFilter.stage==='all'||knowledgeMapFilter.stage===t.stage)&&(knowledgeMapFilter.session==='all'||t.chapters.includes(Number(knowledgeMapFilter.session)))&&(knowledgeMapFilter.state==='all'||knowledgeMapFilter.state===state||knowledgeMapFilter.state==='gaps'&&gaps)&&text.includes(knowledgeMapFilter.query.trim().toLowerCase()));if(!card.hidden)count++;}for(const group of document.querySelectorAll('.km-group'))group.hidden=![...group.querySelectorAll('[data-km-topic]')].some(c=>!c.hidden);const empty=document.querySelector('.km-empty');if(empty)empty.hidden=count>0;const result=document.querySelector('.km-results');if(result)result.textContent=`显示 ${count} / ${knowledgeTopics.length} 个主题${knowledgeMapFilter.stage!=='all'?' · 已按上方逻辑环节筛选':''}`;for(const button of document.querySelectorAll('[data-km-stage]')){const selected=button.dataset.kmStage===knowledgeMapFilter.stage;button.classList.toggle('is-selected',selected);button.setAttribute('aria-pressed',String(selected));}}
-function openKnowledgeTopic(id){const t=knowledgeTopics.find(t=>t.id===id);if(!t)return;const dialog=document.querySelector('#knowledge-dialog'),r=knowledgeTopicRecord(id),e=knowledgeQuizEvidence(t);dialog.dataset.topic=id;dialog.querySelector('h2').textContent=t.title;dialog.querySelector('.km-dialog-body').innerHTML=`<p class="km-detail-summary">${t.summary}</p><p class="fine">不看材料作答，再确认三项能力。</p><fieldset class="km-selfcheck"><legend>解释 · 比较 · 应用</legend>${t.checks.map(c=>`<div class="km-check-row"><label><input type="checkbox" data-km-check="${c.id}" ${r.checks[c.id]?'checked':''}>${c.label}</label><p>${c.question}</p><details><summary>思路提示</summary><p>${c.hint}</p>${c.href?`<a href="${c.href}">回看具体解释 →</a>`:''}</details></div>`).join('')}</fieldset><label class="km-answer"><span>我的解释</span><textarea data-km-answer placeholder="原因、比较、情境应用…">${safe(r.answer)}</textarea></label><p class="km-evidence-note">阅读：${knowledgeIsRead(t)?'已读':'未读'} · ${e.total?(e.answered?'关联小测 '+e.correct+'/'+e.answered+' 正确':'小测未作答'):'暂无关联小测'}${e.wrong?'。有错题，请回看原因。':''}</p>${t.requires.length?`<p class="fine">关联基础：${t.requires.map(id=>knowledgeTopics.find(t=>t.id===id)?.title||id).join('、')}。</p>`:''}<div class="km-detail-links">${(t.bookUnits||[]).map(key=>{const [ch,id]=key.split('/'),u=bookUnits.find(u=>u.chapter===Number(ch)&&u.id===id);return u?`<a href="${bookHref(u)}">${u.title} ↗</a>`:''}).join('')}${e.total&&e.href?`<a href="${e.href}">关联课程自测 ↗</a>`:''}</div><div class="km-dialog-actions"><button type="button" class="primary" data-km-save>保存自查</button><button type="button" data-km-close>返回地图</button><p class="km-detail-status" role="status">${knowledgeTopicState(id)==='checked'?'自查通过，可继续修改。':'作答并确认三项能力后，可保存为自查通过。'}</p></div>`;
- const collect=()=>({answer:dialog.querySelector('[data-km-answer]').value,checks:Object.fromEntries([...dialog.querySelectorAll('[data-km-check]')].map(el=>[el.dataset.kmCheck,el.checked]))});
- const persist=verify=>{const ok=saveKnowledgeTopic(id,collect(),verify),status=dialog.querySelector('.km-detail-status');status.dataset.state=ok?'saved':'error';status.textContent=ok?(verify?(knowledgeTopicState(id)==='checked'?'自查通过，已保存。':'草稿已保存；作答并确认三项能力后可标记通过。'):'草稿已保存，修改后需重新确认。'):'保存失败，请复制答案备份后重试。';return ok};
- dialog.querySelector('[data-km-answer]').addEventListener('input',()=>{for(const el of dialog.querySelectorAll('[data-km-check]'))el.checked=false;persist(false)});for(const el of dialog.querySelectorAll('[data-km-check]'))el.addEventListener('change',()=>persist(false));dialog.querySelector('[data-km-save]').addEventListener('click',()=>persist(true));for(const button of dialog.querySelector('.km-dialog-body').querySelectorAll('[data-km-close]'))button.addEventListener('click',()=>dialog.close());dialog.showModal();}
-function bindKnowledgeMap(){if(location.hash.split('/')[0]!=='#map')return;
- const dialog=document.querySelector('#knowledge-dialog');if(!dialog)return;
- const focusButtons=()=>{for(const button of document.querySelectorAll('[data-km-focus],[data-km-open]'))button.addEventListener('click',()=>openKnowledgeTopic(button.dataset.kmFocus||button.dataset.kmOpen));};focusButtons();
- dialog.querySelector('[data-km-close]').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{if(location.hash.split('/')[0]!=='#map')return;const id=dialog.dataset.topic,y=window.scrollY;render();window.scrollTo(0,y);document.querySelector(`[data-km-open="${id}"]`)?.focus({preventScroll:true});});
- for(const button of document.querySelectorAll('[data-km-stage]'))button.addEventListener('click',()=>{if(button.dataset.kmStage==='connections'){document.getElementById('knowledge-connections').scrollIntoView({behavior:'smooth',block:'start'});return;}knowledgeMapFilter.stage=knowledgeMapFilter.stage===button.dataset.kmStage?'all':button.dataset.kmStage;applyKnowledgeFilters();document.querySelector('.km-library').scrollIntoView({behavior:'smooth',block:'start'});});
- document.querySelector('.km-search').addEventListener('input',e=>{knowledgeMapFilter.query=e.target.value;applyKnowledgeFilters()});document.querySelector('.km-session-filter').addEventListener('change',e=>{knowledgeMapFilter.session=e.target.value;applyKnowledgeFilters()});document.querySelector('.km-state-filter').addEventListener('change',e=>{knowledgeMapFilter.state=e.target.value;applyKnowledgeFilters()});document.querySelector('[data-km-reset]').addEventListener('click',()=>{knowledgeMapFilter={stage:'all',session:'all',state:'all',query:''};document.querySelector('.km-search').value='';document.querySelector('.km-session-filter').value='all';document.querySelector('.km-state-filter').value='all';applyKnowledgeFilters()});
- for(const container of document.querySelectorAll('[data-km-case]')){const id=container.dataset.kmCase,item=knowledgeCases.find(c=>c.id===id),collect=()=>({answers:Object.fromEntries([...container.querySelectorAll('[data-km-case-answer]')].map(el=>[el.dataset.kmCaseAnswer,el.value])),checks:Object.fromEntries([...container.querySelectorAll('[data-km-case-check]')].map(el=>[el.dataset.kmCaseCheck,el.checked]))});const persist=verify=>{const ok=saveKnowledgeCase(id,collect(),verify),status=container.querySelector('.km-case-status');status.dataset.state=ok?'saved':'error';status.textContent=ok?(verify?(knowledgeCaseState(item)==='checked'?'四步自查通过，已保存。':'草稿已保存；请写全四步并逐项确认。'):'草稿已保存，修改后需重新确认。'):'保存失败，请复制答案备份后重试。';container.querySelector('[data-km-case-label]').textContent=knowledgeStateLabel(knowledgeCaseState(item));document.querySelector('[data-km-case-count]').textContent=knowledgeStats().cases+' / '+knowledgeCases.length;const diagnosis=document.querySelector('.km-diagnosis');diagnosis.innerHTML=knowledgeDiagnosis();for(const button of diagnosis.querySelectorAll('[data-km-focus]'))button.addEventListener('click',()=>openKnowledgeTopic(button.dataset.kmFocus));return ok;};for(const input of container.querySelectorAll('[data-km-case-answer]'))input.addEventListener('input',()=>{const check=container.querySelector('[data-km-case-check="'+input.dataset.kmCaseAnswer+'"]');if(check)check.checked=false;persist(false)});for(const input of container.querySelectorAll('[data-km-case-check]'))input.addEventListener('change',()=>persist(false));container.querySelector('[data-km-case-save]').addEventListener('click',()=>persist(true));}
- applyKnowledgeFilters();
+
+function knowledgePointMarks(point) {
+  return Array.isArray(point) ? point[0] : 1;
+}
+
+function knowledgePartMarks(part) {
+  return part.points.reduce((total, point) => total + knowledgePointMarks(point), 0);
+}
+
+function knowledgeQuestionMarks(item) {
+  return knowledgeQuestionParts(item).reduce((total, part) => total + knowledgePartMarks(part), 0);
+}
+
+function knowledgeQuestionsForChapter(chapter) {
+  return knowledgeAnswerQuestions.filter(item => item.read.startsWith(chapter + '/'));
+}
+
+function knowledgeAnswerModel(points) {
+  return `<ol class="answer-points">${points.map(point => {
+    const text = Array.isArray(point) ? point[1] : point;
+    return `<li><span class="answer-point-mark">${knowledgePointMarks(point)} 分</span><p>${safe(text)}</p></li>`;
+  }).join('')}</ol>`;
+}
+
+function knowledgeAnswerCard(item, selected) {
+  const id = 'answer-' + item.id;
+  const marks = knowledgeQuestionMarks(item);
+  const chapter = Number(item.read.split('/')[0]);
+  const note = id + '-draft';
+  const parts = knowledgeQuestionParts(item);
+  return `<details class="answer-card" id="${id}" data-answer-id="${item.id}" data-answer-chapter="${chapter}" data-answer-type="${item.type}" data-answer-marks="${marks}"${selected ? ' open' : ''}>
+    <summary><span class="answer-meta"><span>${marks} 分</span><small>${item.type} · 第 ${chapter} 章</small></span><strong>${safe(item.question)}</strong></summary>
+    <div class="answer-card-body">
+      ${item.parts ? `<ol class="answer-subquestions" type="a">${parts.map(part => `<li>${safe(part.question)} <small>（${knowledgePartMarks(part)} 分）</small></li>`).join('')}</ol>` : ''}
+      <details class="answer-draft">
+        <summary>写我的答案</summary>
+        <form data-answer-draft>
+          <label for="${note}">我的作答</label>
+          <textarea id="${note}" rows="4" placeholder="按题干和分值写下你的答案。">${safe(read(notesKey(note), ''))}</textarea>
+          <div class="answer-save"><button type="submit" class="primary">保存作答</button><small role="status">自动保存到当前浏览器。</small></div>
+        </form>
+      </details>
+      <details class="answer-model"${selected ? ' open' : ''}>
+        <summary>看满分参考答案 · ${marks} 分</summary>
+        ${item.parts ? parts.map((part, index) => `<section class="answer-part">
+          <h3>${String.fromCharCode(97 + index)}. ${safe(part.question)} <small>（${knowledgePartMarks(part)} 分）</small></h3>
+          ${knowledgeAnswerModel(part.points)}
+        </section>`).join('') : knowledgeAnswerModel(item.points)}
+      </details>
+      <p class="answer-source"><a href="#read/${item.read}">回看课本正文 →</a></p>
+    </div>
+  </details>`;
+}
+
+function previousKnowledgeAnswers() {
+  const topics = knowledgeTopics.flatMap(topic => {
+    const stored = read('wset3-map-topic-' + topic.id, null);
+    return typeof stored?.answer === 'string' && stored.answer.trim()
+      ? [{title: topic.title, answers: [stored.answer]}] : [];
+  });
+  const cases = knowledgeCases.flatMap(item => {
+    const stored = read('wset3-map-case-' + item.id, null);
+    const answers = item.stages.flatMap(stage => {
+      const answer = stored?.answers?.[stage.id];
+      return typeof answer === 'string' && answer.trim() ? [stage.label + '　' + answer] : [];
+    });
+    return answers.length ? [{title: item.title, answers}] : [];
+  });
+  return [...topics, ...cases];
+}
+
+function knowledgeMapView() {
+  const [, route, slug] = location.hash.split('/');
+  const activeChapter = route === 'chapter' && bookChapters.some(ch => String(ch.id) === slug) ? slug : '';
+  const selected = route === 'question' ? slug : '';
+  const marks = [...new Set(knowledgeAnswerQuestions.map(knowledgeQuestionMarks))].sort((a, b) => a - b);
+  const prior = previousKnowledgeAnswers();
+  return `<main id="main" class="wrap answer-page">
+    <header class="page-intro answer-intro">
+      <h1 class="page-title">简答题库</h1>
+      <p>WSET 三级简答题 · 题干、分值与满分参考答案</p>
+    </header>
+    <section class="answer-method" aria-label="简答题写法">
+      <dl>
+        <div><dt>列举</dt><dd>按数量写出名称或要点。</dd></div>
+        <div><dt>描述</dt><dd>写可辨认的特征或具体步骤。</dd></div>
+        <div><dt>解释</dt><dd>条件或选择 → 作用 → 题目要的结果。</dd></div>
+        <div><dt>比较</dt><dd>沿同一维度把两边写齐。</dd></div>
+        <div><dt>综合</dt><dd>按小题标号作答，每问各写得分点。</dd></div>
+      </dl>
+      <p>以苏玳为例，<a href="#map/question/sauternes-2">2 分题</a>写晨雾条件和直接作用，<a href="#map/question/sauternes-4">4 分题</a>再写干燥、失水和浓缩。<a href="#map/question/sauternes-6">6 分题</a>按小问拆成两个 3 分答案，<a href="#map/question/bordeaux-25">25 分题</a>按各小题要求分配篇幅。</p>
+      <small>题目与拆分为本站练习参考。考试按题干所列分值和要求作答。<a href="https://www.wsetglobal.com/news-insights/insight-opinion/how-to-study-for-your-wset-level-3-award-in-wines-part-3/" target="_blank" rel="noopener">WSET 简答题指南 ↗</a></small>
+    </section>
+    <section id="knowledge-library" class="answer-library" aria-labelledby="answer-library-title">
+      <h2 id="answer-library-title">按题找答案</h2>
+      <div class="answer-filters">
+        <label><span>关键词</span><input type="search" data-answer-filter="query" placeholder="如 苏玳、酸度、Ripasso"></label>
+        <label><span>题型</span><select data-answer-filter="type"><option value="">全部</option>${knowledgeAnswerTypes.map(type => `<option>${type}</option>`).join('')}</select></label>
+        <label><span>分值</span><select data-answer-filter="marks"><option value="">全部</option>${marks.map(mark => `<option value="${mark}">${mark} 分</option>`).join('')}</select></label>
+        <label><span>课本章节</span><select data-answer-filter="chapter"><option value="">全部章节</option>${bookChapters.filter(ch => knowledgeQuestionsForChapter(ch.id).length).map(ch => `<option value="${ch.id}"${String(ch.id) === activeChapter ? ' selected' : ''}>${ch.id} · ${safe(ch.short || ch.title)}</option>`).join('')}</select></label>
+      </div>
+      <p class="answer-count" role="status">${activeChapter ? knowledgeQuestionsForChapter(activeChapter).length : knowledgeAnswerQuestions.length} 道题</p>
+      <div class="answer-list">${knowledgeAnswerQuestions.map(item => knowledgeAnswerCard(item, selected === item.id)).join('')}</div>
+      <p class="answer-empty" hidden>没有符合当前筛选条件的题目。<button type="button" data-answer-clear>清除筛选</button></p>
+    </section>
+    ${prior.length ? `<details class="answer-history"><summary>以前保存的自查作答（${prior.length}）</summary>${prior.map(record => `<section><h3>${safe(record.title)}</h3>${record.answers.map(answer => `<p>${safe(answer)}</p>`).join('')}</section>`).join('')}</details>` : ''}
+  </main>`;
+}
+
+function bindKnowledgeMap() {
+  if (!/^#map(?:\/|$)/.test(location.hash)) return;
+  const root = document.querySelector('.answer-page');
+  if (!root) return;
+
+  const filters = [...root.querySelectorAll('[data-answer-filter]')];
+  const cards = [...root.querySelectorAll('[data-answer-id]')];
+  const searchable = new Map(knowledgeAnswerQuestions.map(item => [
+    item.id,
+    [
+      item.question, item.type,
+      bookChapters.find(ch => item.read.startsWith(ch.id + '/'))?.title,
+      ...knowledgeQuestionParts(item).flatMap(part => [part.question, ...part.points.map(point => Array.isArray(point) ? point[1] : point)])
+    ].join(' ').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+  ]));
+  const applyFilters = () => {
+    const values = Object.fromEntries(filters.map(field => [field.dataset.answerFilter, field.value]));
+    const terms = values.query.normalize('NFKD').replace(/\p{M}/gu, '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const card of cards) {
+      const {answerId, answerType, answerMarks, answerChapter} = card.dataset;
+      const visible = (!values.type || values.type === answerType) &&
+        (!values.marks || values.marks === answerMarks) &&
+        (!values.chapter || values.chapter === answerChapter) &&
+        terms.every(term => searchable.get(answerId).includes(term));
+      card.hidden = !visible;
+      if (visible) count++;
+    }
+    root.querySelector('.answer-count').textContent = count + ' 道题';
+    root.querySelector('.answer-empty').hidden = count !== 0;
+  };
+
+  for (const filter of filters) filter.addEventListener(filter.tagName === 'SELECT' ? 'change' : 'input', applyFilters);
+  root.querySelector('[data-answer-clear]').addEventListener('click', () => {
+    for (const filter of filters) filter.value = '';
+    applyFilters();
+    filters[0].focus();
+  });
+  for (const form of root.querySelectorAll('[data-answer-draft]')) {
+    const field = form.querySelector('textarea');
+    const status = form.querySelector('[role="status"]');
+    const persist = message => {
+      status.textContent = save(notesKey(field.id), field.value) ? message : '保存失败，输入仍在。可以重试或复制备份。';
+    };
+    field.addEventListener('input', () => persist('已自动保存。'));
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      persist('本题已保存。');
+    });
+  }
+  applyFilters();
 }

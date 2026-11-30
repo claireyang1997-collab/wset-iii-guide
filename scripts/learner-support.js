@@ -2,10 +2,8 @@
 knowledgeTopics.push(...learnerSupport.topics);
 knowledgeCases.push(...learnerSupport.cases);
 Object.assign(knowledgeFuture.find(f=>f.id==='winemaking'),{added:true,status:'正文与自编自查已收录',summary:'第7–10章：通用工艺 → 白／甜 → 红／桃红 → 成本与价格。已有12个自查主题与2个跨主题情境；原练习册第5、6页已收录，可到“练习与复习”作答。'});
-let learnerLastMapRoute='';
-function learnerMapRoute(){const route=location.hash;if(route===learnerLastMapRoute)return;learnerLastMapRoute=route;const match=route.match(/^#map\/chapter\/(\d+)$/);if(match&&bookChapters.some(c=>c.id===Number(match[1])))knowledgeMapFilter={stage:'all',session:match[1],state:'all',query:''};}
-function learnerChapterPractice(ch){return `<a href="#map/chapter/${ch}">第 ${ch} 章 · 解释与应用自查 →</a>`;}
-function learnerPracticeSection(){return `<section class="learner-practice"><div class="eyebrow">EXPLAIN IT YOURSELF</div><h2>第 7–10 章 · 自编解释练习</h2><p>先不看材料，写出原因、比较与情境判断，再展开提示核对。共12个主题、36项自查，另有2个跨主题情境；属于自评，不自动判分。</p><div class="learner-chapters">${[7,8,9,10].map(ch=>`<article><h3>第 ${ch} 章 · ${bookChapters.find(c=>c.id===ch).short||bookChapters.find(c=>c.id===ch).title}</h3><p>${learnerSupport.topics.filter(t=>t.chapter===ch).length} 个自查主题</p>${learnerChapterPractice(ch)}</article>`).join('')}</div><p class="fine">这里是根据现有正文整理的自编练习。机构练习册第5、6页已另行收录：<a href="#workbook/3">第三课原题</a>、<a href="#workbook/4">第四课原题</a>。</p></section>`;}
+function learnerChapterPractice(ch){return `<a href="#map/chapter/${ch}">第 ${ch} 章 · 简答题与参考答案 →</a>`;}
+function learnerPracticeSection(){return `<section class="learner-practice"><div class="eyebrow">EXPLAIN IT YOURSELF</div><h2>第 7–10 章 · 简答题练习</h2><p>先按题干与分值写答案，再展开参考作答，核对每个要点。</p><div class="learner-chapters">${[7,8,9,10].map(ch=>`<article><h3>第 ${ch} 章 · ${bookChapters.find(c=>c.id===ch).short||bookChapters.find(c=>c.id===ch).title}</h3><p>${knowledgeQuestionsForChapter(ch).length} 道简答题</p>${learnerChapterPractice(ch)}</article>`).join('')}</div><p class="fine">这里是根据现有正文整理的自编练习。机构练习册第5、6页已另行收录：<a href="#workbook/3">第三课原题</a>、<a href="#workbook/4">第四课原题</a>。</p></section>`;}
 function learnerStartView(){return `<main id="main" class="wrap learner-start"><a class="back" href="#home">← 返回章节目录</a><header class="page-intro"><div class="eyebrow">START WITH THE QUESTION</div><h1 class="page-title"><span>第一次来，</span><span>从这里开始</span></h1><p>每节都要能回答：对象是什么，为什么变化，在什么条件下怎样选，最后带来什么结果。</p><p class="fine">当前学习范围为课本第4–11章（p.30–106）及第13–16章（p.110–129），并整合配套讲义与课堂转写。本站是个人学习整理，不是完整的 WSET Ⅲ 课程。</p></header><section><h2>顺着这条线读</h2><ol class="learner-path">${[
  [4,'先认清葡萄藤','分开多年生木、一年生木与当年新梢。结论：葡萄长在当年新梢上，新梢通常由一年生木上的芽长出。'],
  [5,'理解成熟需要什么','用光、热、水与养分解释糖、酸与风味；每种条件都有不足、适量和过量的区别。'],
@@ -21,7 +19,7 @@ function learnerStartView(){return `<main id="main" class="wrap learner-start"><
  [16,'对照博若莱的另一种表达','以佳美与花岗岩丘陵为起点，分清整串工艺、Cru村庄与新酒的早饮目标。'],
  [17,'认识阿尔萨斯','从孚日山雨影读到芳香品种，再对照特级园、晚收与粒选贵腐。'],
  [18,'沿河认识卢瓦尔','分清四个地理子区，按主要品种、园地和酿造选择理解风格。']
- ].map(([ch,title,body])=>`<li><div><small>第 ${ch} 章</small><h3><a href="#chapter/${ch}">${title} →</a></h3><p>${body}</p></div></li>`).join('')}</ol></section><section><h2>每个单元怎样学</h2><ol><li>先读开头的问题，带着问题看正文、图和图注；遇到不懂的词，用顶部搜索定位具体段落。</li><li>合上正文，用笔记写一句结论，再补“因为……所以……；但如果……就……”。例如：旧桶木香少，仍可缓慢接氧，所以不能把没有桶味等同于没有氧气影响。</li><li>进入本章自查，先写解释，再看提示，确认能解释、比较与应用后保存。勾选已读只记录阅读，不自动认定掌握。</li><li>到“练习与复习”写原练习册答案。隔一段时间再独立回答；答不出时回到对应段落，而不是只重看目录。</li></ol><p class="fine">笔记、作答和自查仅保存在当前浏览器，不跨设备同步。保存失败时页面会提示，重要答案可另行复制备份。</p></section><section><h2>先分清这六组词</h2><div class="learner-terms">${[
+ ].map(([ch,title,body])=>`<li><div><small>第 ${ch} 章</small><h3><a href="#chapter/${ch}">${title} →</a></h3><p>${body}</p></div></li>`).join('')}</ol></section><section><h2>每个单元怎样学</h2><ol><li>先读开头的问题，带着问题看正文、图和图注；遇到不懂的词，用顶部搜索定位具体段落。</li><li>合上正文，用笔记写一句结论，再补“因为……所以……；但如果……就……”。例如：旧桶木香少，仍可缓慢接氧，所以不能把没有桶味等同于没有氧气影响。</li><li>进入本章简答题，先按分值独立作答，再用满分参考答案核对每个要点。</li><li>到“练习与复习”写原练习册答案。隔一段时间再独立回答；答不出时回到对应段落，而不是只重看目录。</li></ol><p class="fine">笔记、作答和自查仅保存在当前浏览器，不跨设备同步。保存失败时页面会提示，重要答案可另行复制备份。</p></section><section><h2>先分清这六组词</h2><div class="learner-terms">${[
  ['干型、甜度与涩感','干型描述残糖很少；甜度与糖有关。涩感主要与单宁有关，两者不是同一感受，果香浓也不代表酒甜。','#read/7/fermentation/book-7-fermentation-4'],
  ['酸度、单宁与酒体','酸度带来酸感与清新感；单宁可带来口腔干涩感；酒体是整体轻重饱满的感觉，受酒精、糖等多种因素影响。','#read/7/fermentation/book-7-fermentation-6'],
  ['潜在酒精度与实际酒精度','潜在酒精度按葡萄糖量估计可发酵出的酒精；实际酒精度取决于有多少糖真正发酵、是否中断及其他工艺。高糖原料仍可能留下大量残糖。','#read/7/adjustments/book-7-adjustments-1'],
