@@ -7,6 +7,12 @@ assert len({(u['chapter'],u['id']) for u in data['units']})==len(data['units'])
 assert len({p['sourceId'] for p in data['pages']})==37
 figs={f['id'] for f in data['figures']}
 flows={f['id'] for f in data['flows']}
+for flow in data['flows']:
+    scenarios=flow.get('scenarios',[])
+    if any('choices' in scenario for scenario in scenarios):
+        for scenario in scenarios:
+            assert len(scenario['choices'])==len(flow['steps']), (flow['id'],scenario['zh'])
+            assert all(choice.strip() for choice in scenario['choices']), (flow['id'],scenario['zh'])
 for u in data['units']:
     for s in u['sections']:
         assert set(s.get('figures',[]))<=figs

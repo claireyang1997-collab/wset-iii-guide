@@ -1,8 +1,34 @@
 /* Bordeaux/Southwest chapters and the newly supplied original assignments. */
 function regionOptionsFlow(id){
  const f=regionsSession6.flows.find(f=>f.id===id);if(!f)return '';
- return `<figure class="region-flow" id="flow-${wmEscape(id)}"><div class="region-flow-heading"><span class="eyebrow">${wmEscape(f.source)}</span><h3>${wmEscape(f.title)}</h3>${f.intro?`<p>${wmEscape(f.intro)}</p>`:''}</div><ol class="region-flow-steps">${f.steps.map((s,i)=>`<li class="${s.omitted?'flow-omitted':''}"><span class="flow-step-no">${String(i+1).padStart(2,'0')}</span><div><strong>${s.omitted?'<s>':''}${wmEscape(s.zh)}${s.omitted?'</s>':''}</strong><small lang="en">${wmEscape(s.en)}</small>${s.optional?'<em>按目标选择</em>':''}${s.omitted?'<em>原讲义划除</em>':''}</div><span class="flow-step-arrow" aria-hidden="true">${i===f.steps.length-1?'✓':'→'}</span></li>`).join('')}</ol>${f.scenarios?`<div class="region-flow-scenarios">${f.scenarios.map((s,i)=>`<div><span>${String(i+1).padStart(2,'0')}</span><strong>${wmEscape(s.zh)}</strong><small lang="en">${wmEscape(s.en)}</small></div>`).join('')}</div>`:''}${f.caption?`<figcaption>${wmEscape(f.caption)}</figcaption>`:''}</figure>`;
+ const hasPriceChoices=Boolean(f.scenarios?.[0]?.choices);
+ const steps=(choices, attrs='')=>`<ol class="region-flow-steps"${attrs}>${f.steps.map((s,i)=>`<li class="${s.omitted?'flow-omitted':''}">
+  <span class="flow-step-no">${String(i+1).padStart(2,'0')}</span>
+  <div><strong>${s.omitted?`<s>${wmEscape(s.zh)}</s>`:wmEscape(s.zh)}</strong><small lang="en">${wmEscape(s.en)}</small>
+   ${choices?`<p class="region-flow-choice">${wmEscape(choices[i])}</p>`:s.optional?'<em>按目标选择</em>':''}
+   ${s.omitted?'<em>原讲义划除</em>':''}
+  </div><span class="flow-step-arrow" aria-hidden="true">${i===f.steps.length-1?'✓':'→'}</span>
+ </li>`).join('')}</ol>`;
+ const scenarios=!hasPriceChoices&&f.scenarios?.map((s,i)=>`<div><span>${String(i+1).padStart(2,'0')}</span><strong>${wmEscape(s.zh)}</strong><small lang="en">${wmEscape(s.en)}</small></div>`).join('');
+ return `<figure class="region-flow" id="flow-${wmEscape(id)}"><div class="region-flow-heading"><span class="eyebrow">${wmEscape(f.source)}</span><h3>${wmEscape(f.title)}</h3>${f.intro?`<p>${wmEscape(f.intro)}</p>`:''}</div>
+  ${hasPriceChoices?`<fieldset class="region-flow-price">
+   <legend>按价位查看常见做法<span>本站整理</span></legend>
+   <div class="region-flow-price-options">${f.scenarios.map((s,i)=>`<label>
+    <input type="radio" name="flow-price-${wmEscape(id)}" value="${i}" data-region-flow-price${i===0?' checked':''}>
+    <span><strong>${wmEscape(s.zh)}</strong><small lang="en">${wmEscape(s.en)}</small></span>
+   </label>`).join('')}</div>
+   ${f.scenarios.map((s,i)=>steps(s.choices,` data-flow-price-panel="${i}" aria-label="${wmEscape(s.zh)}"${i===0?'':' hidden'}`)).join('')}
+  </fieldset>`:`${steps()}${scenarios?`<div class="region-flow-scenarios">${scenarios}</div>`:''}`}
+  ${f.caption?`<figcaption>${wmEscape(f.caption)}</figcaption>`:''}</figure>`;
 }
+
+document.addEventListener('change', event=>{
+ const input=event.target;
+ if(!input.matches?.('[data-region-flow-price]'))return;
+ for(const panel of input.closest('fieldset').querySelectorAll('[data-flow-price-panel]')){
+  panel.hidden=panel.dataset.flowPricePanel!==input.value;
+ }
+});
 function s6Figure(id){
  const f=regionsSession6.figures.find(f=>f.id===id);if(!f)return '';
  const img=`<img src="${f.src}" width="${f.width}" height="${f.height}" alt="${wmEscape(f.alt||f.title+'。'+f.caption)}" loading="lazy" decoding="async">`;

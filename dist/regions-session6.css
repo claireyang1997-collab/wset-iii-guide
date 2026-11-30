@@ -213,3 +213,51 @@
  .s5-figure:is(#s6fig-cru-bourgeois,#s6fig-graves-labels) .s5-image-link{height:280px}
  .s5-figure:is(#s6fig-sauternes-map,#s6fig-sweet-label) .s5-figure-heading{min-height:48px;align-items:flex-start}
 }
+
+/* Bordeaux overview and Médoc detail in the left-bank reading. */
+.s5-figures:has(>#s6fig-bordeaux-map):has(>#s6fig-medoc-detail){
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ overflow:visible;
+}
+.s5-figures:has(>#s6fig-medoc-detail) .s5-image-link{
+ height:auto;
+ aspect-ratio:4/5;
+}
+@media(max-width:650px){
+ .s5-figures:has(>#s6fig-bordeaux-map):has(>#s6fig-medoc-detail){grid-template-columns:minmax(0,1fr)}
+}
+
+.region-flow-price{min-inline-size:0;margin:14px 0 0;padding:0;border:0}
+.region-flow-price legend{padding:0;font-size:14px;font-weight:650}
+.region-flow-price legend span{margin-inline-start:10px;font-size:11px;font-weight:500;color:#626b57}
+.region-flow-price-options{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));
+ gap:8px;
+ margin:8px 0 16px;
+}
+.region-flow-price-options label{
+ display:flex;
+ align-items:flex-start;
+ gap:8px;
+ padding:9px 11px;
+ background:#fffdf8;
+ border:1px solid #c9cfbb;
+ border-radius:6px;
+ cursor:pointer;
+}
+.region-flow-price-options input{flex:0 0 auto;margin:3px 0 0;accent-color:#733d49}
+.region-flow-price-options label:has(input:checked){border-color:#733d49;background:#f5eaec;color:#733d49}
+.region-flow-price-options label:has(input:focus-visible){outline:2px solid #733d49;outline-offset:2px}
+.region-flow-price-options strong{display:block;font-size:13px;line-height:1.45}
+.region-flow-price-options small{display:block;margin-top:3px;color:#59634f;font-size:11px;line-height:1.4}
+.region-flow-price .region-flow-steps{
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));
+}
+.region-flow-price .region-flow-steps[hidden]{display:none}
+.region-flow-price .region-flow-choice{
+ margin:8px 0 0;
+ color:#394336;
+ font-size:13px;
+ line-height:1.65;
+}
