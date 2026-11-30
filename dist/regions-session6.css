@@ -168,8 +168,9 @@
 }
 
 /* Newly supplied Southwest photos: full images and aligned captions. */
-#s6fig-southwest-map{width:100%;max-width:640px;justify-self:start}
-#s6fig-southwest-map img{max-height:none}
+#s6fig-southwest-map{width:100%;max-width:none}
+#s6fig-southwest-map .s5-image-link{cursor:zoom-in}
+#s6fig-southwest-map img{width:100%;height:auto;max-height:none}
 #s6fig-yquem{width:100%;max-width:620px;justify-self:start}
 #s6fig-yquem img{width:100%;height:auto;max-height:none;object-fit:contain}
 .article-section:has(>:is(#book-14-dordogne-1,#book-14-cahors-1)){container-type:inline-size}
