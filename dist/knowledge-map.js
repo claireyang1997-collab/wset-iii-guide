@@ -103,7 +103,7 @@ function knowledgeAnswerCard(item, selected) {
         ${item.image ? `<figure class="answer-question-image"><a href="${item.image}" target="_blank" rel="noopener"><img src="${item.image}" width="${item.imageWidth}" height="${item.imageHeight}" alt="${safe(item.imageCaption)}" loading="lazy"></a><figcaption>${safe(item.imageCaption)}</figcaption></figure>` : ''}
       </div>` : ''}
       ${item.parts ? `<ol class="answer-subquestions" type="a">${parts.map(part => `<li>${safe(part.question)}${markText(part)}</li>`).join('')}</ol>` : ''}
-      <details class="answer-draft">
+      <details class="answer-draft" open>
         <summary>写我的答案</summary>
         <form data-answer-draft data-answer-note="${note}">
           <label for="${inputId}">我的作答</label>
