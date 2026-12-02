@@ -163,17 +163,6 @@ function knowledgeMapView() {
         <a href="#map/lesson/mock">本站模拟题</a>
       </nav>
     </header>
-    <section class="answer-method" aria-label="简答题写法">
-      <dl>
-        <div><dt>列举</dt><dd>按数量写出名称或要点。</dd></div>
-        <div><dt>描述</dt><dd>写可辨认的特征或具体步骤。</dd></div>
-        <div><dt>解释</dt><dd>条件或选择 → 作用 → 题目要的结果。</dd></div>
-        <div><dt>比较</dt><dd>沿同一维度把两边写齐。</dd></div>
-        <div><dt>综合</dt><dd>按小题标号作答，每问各写得分点。</dd></div>
-      </dl>
-      <p>先看题干和总分。例如<a href="#map/question/nov7-bordeaux">波尔多 3 分题</a>列三个风险，<a href="#map/question/nov7-vsp">VSP 5 分题</a>要说明气候、光照与通风，<a href="#map/question/nov7-sauternes">苏玳 6 分原题</a>先覆盖 a、b 两问。</p>
-      <small>分值沿用练习册或老师在课堂确认的总分。参考答案根据讲评整理，原题未拆分的小问按原样列出。</small>
-    </section>
     <section id="knowledge-library" class="answer-library" aria-labelledby="answer-library-title">
       <h2 id="answer-library-title">按题找答案</h2>
       <div class="answer-filters">
