@@ -3,13 +3,13 @@ const s7Photos = {
  'alsace-slope':['assets/s7-alsace-vineyard.jpg','阿尔萨斯特级园的坡度与朝向',1295,863,'藤行沿山坡展开，不同坡面的坡度与朝向影响园地接收的阳光。平原则有不同的春霜管理需求。'],
  'alsace-cellar':['assets/s7-alsace-cellar.jpg','阿尔萨斯酒窖的三种容器',525,468,'课本图 17.3 局部。前方的大旧桶、左侧小桶和后方钢罐并存，分别对应传统的中性发酵、部分红酒的用桶选择及现代控温。'],
  'sancerre-soil':['assets/s7-sancerre-vineyard.jpg','桑塞尔的石质坡地',1800,1200,'桑塞尔镇坐落在山丘上，葡萄园沿坡分布。前景藤行之间可见浅色石块，多石坡地有利于排水。'],
- 'savennieres-vines':['assets/s7-savennieres-vines.jpg','萨维涅尔的杯状整形白诗南',806,371,'课本图 18.3 局部。前景为分开的杯状藤体，后方可见不同高度及朝向的坡地。']
+ 'savennieres-vines':['assets/s7-savennieres-vines-supplied-20261130.png','萨维涅尔的杯状整形白诗南',1376,768,'前景可见杯状整形的葡萄藤，后方是石墙分隔的坡地。']
 };
 
 const s7DiagramImages = {
  alsace:['assets/s7-alsace-map.jpg',449,433,'地图上孚日山脉在西、莱茵河在东，葡萄园带夹在山麓与平原之间'],
  loire:['assets/s7-loire-map-supplied.png',1343,800,'卢瓦尔河从中央产区流经图赖讷、安茹–索米尔和南特，向西注入大西洋'],
- vouvray:['assets/s7-vouvray-profile.jpg',694,402,'剖面依次显示高原、白垩斜坡、酒窖与河岸冲积土']
+ vouvray:['assets/s7-vouvray-profile-supplied-20261130.png',1353,784,'剖面依次显示高原、白垩斜坡、酒窖与河岸冲积土']
 };
 
 const s7DetailImages = {
@@ -29,18 +29,17 @@ const s7DetailImages = {
  'loire-sauvignon':['assets/s7-loire-sauvignon.png',760,960,'长相思','中央产区 · 桑塞尔干白、普依–芙美','Sauvignon Blanc'],
  'loire-cabernet-franc':['assets/s7-loire-cabernet-franc.png',295,429,'品丽珠','图赖讷、安茹–索米尔 · 希侬红、索米尔–尚皮尼','Cabernet Franc'],
  'chenin-grapes':['assets/s7-chenin-grapes-supplied.png',1920,1080,'白诗南果串','同一串葡萄也可能成熟不均。分批入园，挑选符合起泡、干白或甜酒所需成熟度的葡萄。'],
- 'nantais-map':['assets/s7-nantais-map.webp',1250,715,'南特与密斯卡岱','先找南特，再向东南找 Muscadet Sèvre et Maine。Muscadet 覆盖面积更大，Sèvre et Maine 的产量更大。'],
- 'lees-vessel':['assets/s7-lees-vessel.webp',702,850,'酒泥熟化的容器','结合时间线看，酒在容器内与细酒泥接触越冬，次年装瓶。'],
+ 'nantais-map':['assets/s7-nantais-map-supplied-20261130.png',1376,768,'南特与密斯卡岱','先找南特，再向东南找 Muscadet Sèvre et Maine。Muscadet 覆盖面积更大，Sèvre et Maine 的产量更大。'],
  'rose-press':['assets/s7-rose-press.webp',1023,670,'桃红酿造的压榨设备','直接压榨在压榨时短暂接触果皮。短时浸皮则先让汁液与果皮接触，再分离果皮。'],
  'cabernet-anjou-label':['assets/s7-cabernet-anjou-label.webp',800,483,'Cabernet d’Anjou 酒标','留意完整产区名。安茹卡贝内通常为半干至半甜，用品丽珠与赤霞珠。'],
- 'loire-red-map':['assets/s7-loire-red-map.webp',1246,850,'安茹–索米尔与图赖讷的红酒产区','沿河向东找索米尔、索米尔–尚皮尼，再找河岸两侧的希侬和布尔格伊。'],
- 'saumur-champigny-label':['assets/s7-saumur-champigny-label.webp',458,850,'Saumur-Champigny 酒标','图中是 Clos Rougeard 酒瓶。Saumur-Champigny 是产区名，成酒以品丽珠为主。'],
- 'anjou-map':['assets/s7-anjou-map.webp',1250,714,'萨维涅尔、莱昂丘与甜酒产区','找昂热附近的萨维涅尔，再沿莱昂河找莱昂丘、Quarts de Chaume 和 Bonnezeaux。'],
- 'savennieres-label':['assets/s7-savennieres-label.webp',498,850,'Coulée de Serrant 酒标','这是萨维涅尔一带的白诗南实例。认清酒标中的地名，再回看向阳片岩坡地与干白风格。'],
- 'quarts-chaume-label':['assets/s7-quarts-chaume-label.webp',530,850,'Quarts de Chaume 酒标','与地图一起读：这是莱昂河谷的独立甜酒产区，采用白诗南。'],
- 'vouvray-map':['assets/s7-vouvray-map.webp',1250,700,'武弗雷与图赖讷局部地图','武弗雷在图尔以东、卢瓦尔河北岸，Jasnières 在较北的卢瓦河（Loir）一带。'],
- 'tuffeau-cellar':['assets/s7-tuffeau-cellar.webp',736,850,'石灰岩内的洞窖','tuffeau 易于开凿。洞窖环境利于储酒，也用于传统法起泡酒的熟化。'],
- 'vouvray-cliff':['assets/s7-vouvray-cliff.webp',595,850,'武弗雷石灰岩崖壁','先看崖壁与洞口，再对照剖面图的坡地和白垩岩层。'],
+ 'loire-red-map':['assets/s7-loire-red-map-supplied-20261203.png',1200,896,'安茹–索米尔与图赖讷的红酒产区','沿河向东找索米尔、索米尔–尚皮尼，再找布尔格伊与希侬（Chinon，图中译作“希依”）。'],
+ 'saumur-champigny-label':['assets/s7-saumur-champigny-label-supplied-20261130.png',375,500,'Saumur-Champigny 酒标','图中是 Clos Rougeard 酒瓶。Saumur-Champigny 是产区名，成酒以品丽珠为主。'],
+ 'anjou-map':['assets/s7-anjou-map-supplied-20261130.png',1376,768,'萨维涅尔、莱昂丘与甜酒产区','找昂热附近的萨维涅尔，再沿莱昂河找莱昂丘、Quarts de Chaume 和 Bonnezeaux。'],
+ 'savennieres-label':['assets/s7-savennieres-label-supplied-20261130.png',896,1200,'Coulée de Serrant 酒标','这是萨维涅尔一带的白诗南实例。认清酒标中的地名，再回看向阳片岩坡地与干白风格。'],
+ 'quarts-chaume-label':['assets/s7-quarts-chaume-label-supplied-20261130.png',896,1200,'Quarts de Chaume 酒标','与地图一起读：这是莱昂河谷的独立甜酒产区，采用白诗南。'],
+ 'vouvray-map':['assets/s7-vouvray-map-supplied-20261130.png',1372,768,'武弗雷与图赖讷局部地图','武弗雷在图尔以东、卢瓦尔河北岸，Jasnières 在较北的卢瓦河（Loir）一带。'],
+ 'tuffeau-cellar':['assets/s7-vouvray-cliff-cellar-supplied-20261130.png',1200,896,'石灰岩内的洞窖','tuffeau 易于开凿。洞窖环境利于储酒，也用于传统法起泡酒的熟化。',null,'603 65 597 831'],
+ 'vouvray-cliff':['assets/s7-vouvray-cliff-cellar-supplied-20261130.png',1200,896,'武弗雷石灰岩崖壁','先看崖壁与洞口，再对照剖面图的坡地和白垩岩层。',null,'0 65 597 831'],
  'central-map':['assets/s7-central-map.webp',1250,707,'中央产区五个地名','桑塞尔与普依–芙美隔卢瓦尔河相望，默讷图–萨隆在桑塞尔西南，坎西和勒伊靠近谢尔河一带。'],
  'pouilly-fume-bottle':['assets/s7-pouilly-fume-bottle-supplied.png',353,566,'普依–芙美酒瓶上的燧石图案','瓶身的燧石图案呼应烟熏和打火石的品鉴联想。复习时分别记住当地的土壤与杯中的风味。']
 };
@@ -151,8 +150,8 @@ function s7Figure(id) {
  }
  const detail=s7DetailImages[id];
  if(detail){
-  const [src,width,height,title,caption,originalName]=detail;
-  return s7DetailImage(id,src,title,width,height,caption,originalName);
+  const [src,width,height,title,caption,originalName,panel]=detail;
+  return s7DetailImage(id,src,title,width,height,caption,originalName,panel);
  }
  if(id==='alsace-textbook-map')return `<aside class="s7-figure s7-figure-pending" id="s7-alsace-textbook-map"><strong>图 17.1 · 阿尔萨斯地图</strong><p>待补课本第 17 章首页。可先看<a href="#read/17/terroir/s7-alsace">阿尔萨斯双语地图 →</a></p></aside>`;
  if(id==='loire-area')return `<figure class="s7-figure" id="s7-loire-area"><h3>法国七个产区的 AOP 面积</h3><ul class="s7-area-bars">${s7LoireAreas.map(([name,area])=>`<li><span>${name}</span><span aria-hidden="true" class="s7-area-bar"><span style="width:${100*area/s7LoireAreas[0][1]}%"></span></span><span>${area.toLocaleString('en-US')} 公顷</span></li>`).join('')}</ul><figcaption>按讲义图所列七个产区比较，统计年份未注明。</figcaption></figure>`;
@@ -175,8 +174,13 @@ function s7Figure(id) {
   <figcaption>${wmEscape(caption)}</figcaption></figure>`;
 }
 
-function s7DetailImage(id,src,title,width,height,caption,originalName) {
- return `<figure class="s7-figure s7-detail-figure" id="s7-${id}"><h3>${wmEscape(title)}${originalName?`<small lang="fr">${wmEscape(originalName)}</small>`:''}</h3><a class="textbook-original-link" href="${src}" target="_blank" rel="noopener" aria-label="放大查看${wmEscape(title)}"><img src="${src}" width="${width}" height="${height}" alt="${wmEscape(title)}" loading="lazy"></a><figcaption>${wmEscape(caption)}</figcaption></figure>`;
+function s7DetailImage(id,src,title,width,height,caption,originalName,panel) {
+ const label=wmEscape(title);
+ const image=panel
+  ? `<svg class="s7-photo-panel" viewBox="${panel}" role="img" aria-label="${label}"><image href="${src}" width="${width}" height="${height}"/></svg>`
+  : `<img src="${src}" width="${width}" height="${height}" alt="${label}" loading="lazy">`;
+ const zoomLabel=panel?'查看崖壁与洞窖原图':`放大查看${label}`;
+ return `<figure class="s7-figure s7-detail-figure" id="s7-${id}"><h3>${label}${originalName?`<small lang="fr">${wmEscape(originalName)}</small>`:''}</h3><a class="textbook-original-link" href="${src}" target="_blank" rel="noopener" aria-label="${zoomLabel}">${image}</a><figcaption>${wmEscape(caption)}</figcaption></figure>`;
 }
 
 function s7PlaceNames(label) {
@@ -232,7 +236,7 @@ bookReviewView=function(id) {
   ${chapter.id===17?'<p>课本 p.131 从半句开始。第 17 章首页（上一页，含图 17.1）待补，正文已留<a href="#read/17/terroir/s7-alsace-textbook-map">图 17.1 的位置 →</a>。</p>':''}
   ${table(regionsSession7.pages)}</section>
   <section><h2>课堂转写</h2><p>两份 Word 只含转写文字。第二份开头有多处识别失真，清楚的段落已按主题归入正文。</p>${table(regionsSession7.transcripts)}</section>
-  <section><h2>练习册与版本</h2><p>第七课作业为机构练习册第 12–13 页，原题页待提供。可先使用<a href="#map/chapter/${chapter.id}">本站自编自查 →</a></p>
+  <section><h2>练习册与版本</h2><p>第七课作业为机构练习册第 12–13 页，原题页待提供。可先使用<a href="#practice/answers/chapter/${chapter.id}">本站自编自查 →</a></p>
   ${chapter.id===17?'<p>讲义的法定品种表以四个白葡萄贵族品种为主。特级园白酒例外、指定特级园红酒与 Crémant 的品种规则见<a href="#read/17/labels/book-17-labels-2">品种速查 →</a>。统计数据保留讲义口径。</p>':'<p>尚皮尼的 85% 品丽珠按成酒配比理解，武弗雷的 5% Orbois 按种植比例理解。Rosé de Loire 的 30% Cabernet 是讲义口径，2026 年核准规范的成酒混合条款无该统一比例。通用 Touraine 干白以长相思为主。各处正文已注明。</p>'}
   <ul>${regionsSession7.references.map(([label,url])=>`<li><a href="${url}" target="_blank" rel="noopener">${wmEscape(label)} ↗</a></li>`).join('')}</ul></section></main>`;
 };

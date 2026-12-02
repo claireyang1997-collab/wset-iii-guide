@@ -290,14 +290,14 @@ const knowledgeAnswerQuestions = [
     ]
   },
   {
-    id:'mosel', type:'解释', read:'22/climate',
+    id:'mosel', type:'解释', read:'22/climate/book-22-climate-1',
     question:'解释摩泽尔的向阳陡坡与板岩怎样帮助雷司令在冷凉条件下成熟。', points:[
       [2,'受光较强的向阳陡坡使葡萄获得更多光和热，支持光合作用与糖分、香气成熟。'],
       [2,'裸露板岩能吸收日间热量并在之后缓慢释放，帮助改善近地微气候，为充分成熟提供额外热量。']
     ]
   },
   {
-    id:'riesling', type:'比较', read:'22/labels',
+    id:'riesling', type:'比较', read:'22/grapes/book-22-grapes-4',
     question:'比较课堂上的半甜 Kabinett 雷司令与发酵至干的雷司令。分别说明残糖、酒精与酸度。', points:[
       '半甜样品保留明显残糖。干型样品的大部分可发酵糖已经被酵母转化。',
       '若葡萄汁起始糖度接近，转化掉的糖较少，半甜样品的酒精度通常较低。',
@@ -305,13 +305,13 @@ const knowledgeAnswerQuestions = [
     ]
   },
   {
-    id:'austria', type:'描述', read:'23/varieties',
+    id:'austria', type:'描述', read:'23/varieties/book-23-varieties-1',
     question:'描述一款年轻、清新风格的干型绿维特利纳的甜度、酸度和两种典型香气。', points:[
       '干型。','酸度较高。','可有青苹果香气。','可有白胡椒气息。'
     ]
   },
   {
-    id:'tokaj-aszu', type:'解释', read:'24/styles',
+    id:'tokaj-aszu', type:'解释', read:'24/styles/s89-tokaj-aszu',
     question:'从采收到熟化说明托卡伊阿苏的生产过程，并解释糖分和风味从何而来。', points:[
       '挑选成熟后受贵腐并失水的阿苏果粒。',
       '贵腐使葡萄皮变得易透水，果粒在藤上失水，糖分与风味因此浓缩。',
@@ -330,7 +330,7 @@ const knowledgeAnswerQuestions = [
     ]
   },
   {
-    id:'santorini', type:'解释', read:'25/santorini',
+    id:'santorini', type:'解释', read:'25/santorini/book-25-santorini-1',
     question:'解释圣托里尼为何采用低矮篮式整枝，以及果串在篮圈内有何好处。', points:[
       '爱琴海岛屿经常有强风，裸露新梢或果串可能受损。',
       '把枝条盘成贴近地面的篮圈，减小果区暴露在强风中的程度。',
@@ -338,7 +338,7 @@ const knowledgeAnswerQuestions = [
     ]
   },
   {
-    id:'italy-label', type:'描述', read:'26/labels',
+    id:'italy-label', type:'描述', read:'26/labels/book-26-labels-2',
     question:'分别说明意大利酒标上的 Classico、Superiore 与 Riserva 告诉你什么。', points:[
       'Classico 指相关产区的传统核心区域，说明葡萄来源。',
       'Superiore 指适用产区规定的较严格生产条件，常包括较高的最低酒精度或较低产量。',
@@ -346,7 +346,7 @@ const knowledgeAnswerQuestions = [
     ]
   },
   {
-    id:'garganega', type:'比较', read:'27/soave',
+    id:'garganega', type:'比较', read:'27/soave/book-27-soave-2',
     question:'比较索阿韦较暖平原和较凉山麓园地如何影响卡尔卡耐卡的成熟及成酒。', points:[
       '南侧平原地势较低、较暖，葡萄较易快速积累糖分并获得成熟的果味。',
       '平原酒可有较直接的果香和较温和的酸度，通常适合早饮。',
@@ -355,13 +355,13 @@ const knowledgeAnswerQuestions = [
     ]
   },
   {
-    id:'valpolicella-1', type:'列举', read:'27/valpolicella',
+    id:'valpolicella-1', type:'列举', read:'27/valpolicella/book-27-valpolicella-2',
     question:'写出用风干黑葡萄酿造的瓦尔波利切拉甜红的法定名称。', points:[
       'Recioto della Valpolicella DOCG。'
     ]
   },
   {
-    id:'amarone-recioto', type:'比较', read:'27/valpolicella',
+    id:'amarone-recioto', type:'比较', read:'27/valpolicella/book-27-valpolicella-2',
     question:'比较阿玛罗尼、雷乔托与 Ripasso 的原料、发酵与成酒。', points:[
       [2,'阿玛罗尼先将葡萄风干使糖分浓缩，再发酵至干或近干，成酒高酒精、饱满浓郁。'],
       [2,'雷乔托同样采用风干葡萄，发酵结束时仍保留较多糖分，成酒为浓郁的甜红。'],
@@ -369,7 +369,7 @@ const knowledgeAnswerQuestions = [
     ]
   },
   {
-    id:'barolo-barbaresco', type:'比较', read:'27/nebbiolo',
+    id:'barolo-barbaresco', type:'比较', read:'27/nebbiolo/book-27-nebbiolo-2',
     question:'比较巴罗洛和巴巴莱斯科的品种、园地及成熟、饮用结构和法定最低熟化要求。', points:[
       '两者均采用内比奥罗，通常酸度和单宁较高。',
       '巴罗洛的典型坡地海拔较高，成熟较缓慢，可呈现酸樱桃、花香和坚实结构。',
@@ -394,7 +394,8 @@ const knowledgeAnswerQuestions = [
     ]
   },
   {
-    id:'portugal', type:'比较', read:'31/north',
+    id:'portugal', type:'比较', read:'31/north/book-31-north-1',
+    related:['31/north/book-31-north-2','对照杜罗河静止红酒'],
     question:'比较典型入门绿酒白葡萄酒和杜罗河静止干红的产地条件、酒体、酸度和风味。', points:[
       '典型绿酒受大西洋影响，气候较温和、有较多水分，常有较清新的成熟风格。',
       '入门绿酒白酒常较轻盈、高酸，可有柑橘或绿色水果风味。',

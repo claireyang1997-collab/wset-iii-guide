@@ -37,7 +37,15 @@
    "artAlt": "杜罗河湾与片岩梯田（插画）"
   }
  ],
- "photos": {},
+ "photos": {
+  "portugal-location": [
+   "assets/s1011-portugal-location.svg",
+   740,
+   496,
+   "葡萄牙五个法定产区位置",
+   "从波尔图向北找靠海的绿酒，沿杜罗河向东进入内陆。杜奥和拜拉达分别位于其南面偏东和偏西，阿连特茹在东南。图示对应讲义 p.81，圆点仅标大致方位。"
+  ]
+ },
  "photoGroups": {},
  "flows": {
   "mosel-slope": [
@@ -81,6 +89,33 @@
     ]
    ],
    "选收单位是区分整串酿造和逐粒采收的线索。"
+  ],
+  "germany-sweetness": [
+   "德国甜白的两种留甜方式",
+   [
+    ["中止发酵", "Stop fermentation", "降温并去除酵母。糖分保留下来，酒精度较低。"],
+    ["保留甜汁", "Süßreserve", "另存部分未发酵葡萄汁，主批发酵成干酒。在法规允许的酒中混回甜汁。"]
+   ],
+   "两栏是不同酿法。珍藏酒的酸度可以平衡余糖，糖强化则用来提高潜在酒精度。"
+  ],
+  "germany-white-making": [
+   "德国白酒的工序取舍",
+   [
+    ["分拣与取汁", "Sorting and pressing", "分拣后可破碎、短时浸皮，再压榨并视需要分开自流汁和压榨汁。"],
+    ["澄清与发酵", "Clarification and fermentation", "澄清汁液后控温发酵，干甜风格在这里分流。"],
+    ["转罐与熟化", "Racking and maturation", "倒罐去除粗酒泥。按风格决定苹果酸–乳酸转化、调配与熟化容器，部分高品质酒保留细酒泥。"]
+   ],
+   "讲义工序中，浸皮、苹果酸–乳酸转化和调配可以按目标风格选用。"
+  ],
+  "tokaj-aszu": [
+   "阿苏的两路原料如何汇合",
+   [
+    ["备发酵原料", "Healthy grapes", "用健康果准备葡萄汁、发酵中的汁或基酒。"],
+    ["备阿苏果", "Aszú berries", "另行多轮手工选出皱缩的贵腐粒。"],
+    ["两路汇合", "Maceration", "以基酒等浸泡阿苏果，教材示例约 12–60 小时。"],
+    ["压榨与熟化", "Press and mature", "压榨后按发酵进度继续发酵，再在橡木容器中熟化。"]
+   ],
+   "前两项同时准备，之后合并浸渍。精华只取阿苏果的自流汁，省去浸泡和压榨。"
   ],
   "douro-slopes": [
    "杜罗坡地的三种种植布局",
@@ -164,420 +199,534 @@
   "31/overview": [
    [
     "DOC 和 Vinho Regional 分别表达什么？",
-    "先判断来源层级。",
+    "读出 DOP／DOC 和 IGP／Vinho Regional 各自的地理标志，并给出一个酒标例子。",
     1
+   ],
+   [
+    "丹魄在杜罗河、杜奥和阿连特茹分别叫什么？",
+    "杜罗河与杜奥用同一个别名。对照阿连特茹的当地名称。",
+    4
+   ],
+   [
+    "由波尔图出发，怎样定位绿酒和杜罗河产区？",
+    "找西北沿海与由波尔图向东的内陆河谷。",
+    3
    ]
   ],
   "31/north": [
    [
     "为什么绿酒和杜罗红酒风格反差大？",
-    "从海洋影响、原料和成熟度逐项比较。",
+    "从海洋影响、原料和成熟度逐项比较，再写出酸度、酒体和单宁。",
     1
+   ],
+   [
+    "杜罗河静止红酒中，国产多瑞加可与哪些品种混酿？",
+    "写出四个常见搭档，其中一个是丹魄在杜罗河的别名。",
+    2
+   ],
+   [
+    "比较杜罗河的石筑梯田与顺坡种植对成本的影响。",
+    "从保土、机械通行和人工采收说明，不同坡度也限制可用布局。",
+    2
    ]
   ],
   "31/central-south": [
    [
     "如何解释拜拉达巴加在多雨年份的风险？",
-    "从晚熟与采收期降雨推到原料状态。",
+    "把采收前后降雨对成熟与稀释的影响连到巴加的酸度、单宁和果味。",
     1
+   ],
+   [
+    "比较阿连特茹北部与中南部的典型红酒。",
+    "用冷暖、干湿条件解释成熟度、果味和酒体差异。",
+    2
+   ],
+   [
+    "如何区分 DOC Alentejo 与 Vinho Regional Alentejano？",
+    "分别比较地理范围，以及品种与生产规则的灵活度。",
+    3
    ]
   ]
  },
  "pages": [
   [
-   "课本照片 180",
-   "园址、气候及河流",
-   "22/climate"
+   "课本 p.154 · 照片 180",
+   "成熟季及年份差异、坡向与河流、木桩整枝和长时间分批手采",
+   "22/climate/book-22-climate-1",
+   "22/climate/book-22-climate-2"
   ],
   [
-   "课本照片 181",
-   "品种及发酵选择",
-   "22/grapes"
+   "课本 p.155 · 照片 181",
+   "图 22.1 的朝向与板岩蓄热融入园址图解，雷司令风格及珍藏酒见右侧链接",
+   "22/climate/s89-mosel-slope",
+   "22/grapes/book-22-grapes-1",
+   "22/labels/book-22-labels-1"
   ],
   [
-   "课本照片 182",
-   "品种及发酵选择",
-   "22/grapes"
+   "课本 p.156 · 照片 182",
+   "德国白葡萄及黑皮诺、未发酵甜汁与停酵、冰酒酿造、六种原料分级的典型风格",
+   "22/grapes/book-22-grapes-1",
+   "22/grapes/book-22-grapes-2",
+   "22/grapes/book-22-grapes-3",
+   "22/grapes/s89-germany-sweetness",
+   "22/labels/book-22-labels-1"
   ],
   [
-   "课本照片 183",
-   "品种及发酵选择",
-   "22/grapes"
+   "课本 p.157 · 照片 183",
+   "丹菲特等红葡萄、表 22.1、甜度术语、同形酒标与 VDP",
+   "22/grapes/book-22-grapes-2",
+   "22/labels/book-22-labels-1",
+   "22/labels/book-22-labels-2"
   ],
   [
-   "课本照片 182",
-   "Prädikat、产区与 VDP",
-   "22/labels"
+   "课本 p.158 · 照片 184",
+   "图 22.2 的地理关系用沿河定位解释。正文保留摩泽尔中部与萨尔、鲁沃两支流的风格差异",
+   "22/regions/book-22-regions-1",
+   "22/regions/book-22-regions-2"
   ],
   [
-   "课本照片 183",
-   "Prädikat、产区与 VDP",
-   "22/labels"
+   "课本 p.159 · 照片 185",
+   "纳厄、莱茵高和莱茵黑森的园地、代表村及与摩泽尔的风格对照",
+   "22/regions/book-22-regions-1",
+   "22/regions/book-22-regions-2"
   ],
   [
-   "课本照片 184",
-   "Prädikat、产区与 VDP",
-   "22/labels"
+   "课本 p.160 · 照片 186",
+   "图 22.3 的代表村与河谷位置用正文定位。法尔兹的山脉雨影、水分胁迫及中海德",
+   "22/regions/book-22-regions-1",
+   "22/regions/book-22-regions-2"
   ],
   [
-   "课本照片 184",
-   "主要产区与风格",
-   "22/regions"
+   "课本 p.161 · 照片 187",
+   "巴登与弗兰肯、代表村和西万尼。图 22.4 的朝向和坡位用摩泽尔图解解释",
+   "22/regions/book-22-regions-1",
+   "22/climate/s89-mosel-slope"
   ],
   [
-   "课本照片 185",
-   "主要产区与风格",
-   "22/regions"
+   "课本 p.162 · 照片 188",
+   "东部产区的大陆性气候、绿维特利纳产量与用桶、威尔士雷司令的干甜两种用途及雷司令",
+   "23/varieties/book-23-varieties-1"
   ],
   [
-   "课本照片 186",
-   "主要产区与风格",
-   "22/regions"
+   "课本 p.163 · 照片 189",
+   "茨威格的亲本、蓝佛朗克与圣罗兰。Wein、Landwein、Qualitätswein、DAC 和 Prädikat",
+   "23/varieties/book-23-varieties-2",
+   "23/regions/book-23-regions-1",
+   "23/regions/book-23-regions-2"
   ],
   [
-   "课本照片 187",
-   "主要产区与风格",
-   "22/regions"
+   "课本 p.164 · 照片 190",
+   "图 23.1 的地理关系用多瑙河、州名与新锡德尔湖定位。瓦豪坡向、坎普谷与克雷姆斯谷",
+   "23/regions/book-23-regions-1",
+   "23/regions/book-23-regions-3"
   ],
   [
-   "课本照片 188",
-   "奥地利品种与气候",
-   "23/varieties"
+   "课本 p.165 · 照片 191",
+   "图 23.2 的瓦豪多瑙河陡谷融入正文。威非尔特与布尔根兰干红、干白和贵腐甜白",
+   "23/regions/book-23-regions-1",
+   "23/regions/book-23-regions-2",
+   "23/regions/book-23-regions-3"
   ],
   [
-   "课本照片 189",
-   "奥地利品种与气候",
-   "23/varieties"
+   "课本 p.166 · 照片 192",
+   "产区名与酒款名、喀尔阡山麓及晨雾、三个品种、三种采收与瓶型",
+   "24/site/s89-tokaj-harvest",
+   "24/styles/book-24-styles-2"
   ],
   [
-   "课本照片 189",
-   "奥地利法规、四州及 DAC",
-   "23/regions"
+   "课本 p.167 · 照片 193",
+   "图 24.1 和图 24.2 的感染差异与逐粒采收合入流程图。干型、Szamorodni 和阿苏分开讲",
+   "24/site/s89-tokaj-harvest",
+   "24/styles/book-24-styles-1",
+   "24/styles/s89-tokaj-aszu"
   ],
   [
-   "课本照片 190",
-   "奥地利法规、四州及 DAC",
-   "23/regions"
+   "课本 p.168 · 照片 194",
+   "精华自流汁、晚收甜酒、阿苏篓数与熟化。6 篓的教材 180 克／升与讲义、课堂和现行 150 克／升的差异注明",
+   "24/styles/book-24-styles-1",
+   "24/styles/book-24-styles-2"
   ],
   [
-   "课本照片 191",
-   "奥地利法规、四州及 DAC",
-   "23/regions"
+   "课本 p.201 · 照片 195",
+   "静止酒风格、海洋性与大陆性气候、三类酒标",
+   "31/overview/book-31-overview-1",
+   "31/overview/book-31-overview-2"
   ],
   [
-   "课本照片 192",
-   "托卡伊区位、品种及采收",
-   "24/site"
+   "课本 p.202 · 完整页待补",
+   "照片 196 只见左侧邻页局部。产区定位及绿酒主体内容已按讲义 p.81–83 和课堂转写整理",
+   "31/overview/book-31-overview-3",
+   "31/north/book-31-north-1"
   ],
   [
-   "课本照片 193",
-   "托卡伊区位、品种及采收",
-   "24/site"
+   "课本 p.203 · 照片 196",
+   "绿酒续页的酒精度及红／桃红、杜罗五品种与红白风格、杜奥园地与红白风格",
+   "31/north/book-31-north-1",
+   "31/north/book-31-north-2",
+   "31/north/book-31-north-3"
   ],
   [
-   "课本照片 193",
-   "托卡伊风格及酿造",
-   "24/styles"
+   "课本 p.203 · 照片 196",
+   "拜拉达的海洋性气候、巴加的成熟风险、萃取和混酿、红白品种",
+   "31/central-south/book-31-central-south-1"
   ],
   [
-   "课本照片 194",
-   "托卡伊风格及酿造",
-   "24/styles"
-  ],
-  [
-   "课本照片 195",
-   "葡萄牙概览及类别",
-   "31/overview"
-  ],
-  [
-   "课本照片 195",
-   "绿酒、杜罗与杜奥",
-   "31/north"
-  ],
-  [
-   "课本照片 196",
-   "绿酒、杜罗与杜奥",
-   "31/north"
-  ],
-  [
-   "课本照片 196",
-   "拜拉达、阿连特茹及地区餐酒",
-   "31/central-south"
-  ],
-  [
-   "课本照片 197",
-   "拜拉达、阿连特茹及地区餐酒",
-   "31/central-south"
+   "课本 p.204 · 照片 197",
+   "阿连特茹八个子区及南北对比、现代搭架与机械化（图 31.2）、红白原料与四个地区餐酒名称",
+   "31/central-south/book-31-central-south-2",
+   "31/central-south/book-31-central-south-3"
   ]
  ],
  "handouts": [
   [
-   "讲义照片 217",
-   "园址、气候及河流",
-   "22/climate"
+   "讲义 p.89 · 照片 207 · 幻灯片 281–284",
+   "气候、年份、坡向、木桩整枝和手采。产量饼图是讲义背景。",
+   "22/climate/book-22-climate-1",
+   "22/climate/book-22-climate-2"
   ],
   [
-   "讲义照片 218",
-   "园址、气候及河流",
-   "22/climate"
+   "讲义 p.90 · 照片 208 · 幻灯片 285–288",
+   "雷司令、米勒–图高和西万尼。",
+   "22/grapes/book-22-grapes-1"
   ],
   [
-   "讲义照片 219",
-   "园址、气候及河流",
-   "22/climate"
+   "讲义 p.91 · 照片 209 · 幻灯片 289–292",
+   "皮诺家族、大旧桶和品种香气。",
+   "22/grapes/book-22-grapes-1",
+   "22/grapes/book-22-grapes-2",
+   "22/grapes/s89-germany-white-making"
   ],
   [
-   "讲义照片 207",
-   "品种及发酵选择",
-   "22/grapes"
+   "讲义 p.92 · 照片 210",
+   "经典德国白酒的取汁、发酵、转罐与熟化，标明可选工序。",
+   "22/grapes/s89-germany-white-making"
   ],
   [
-   "讲义照片 208",
-   "品种及发酵选择",
-   "22/grapes"
+   "讲义 p.93 · 照片 211 · 幻灯片 293–296",
+   "黑皮诺冷浸与小桶、德国酒法四类、糖强化。",
+   "22/grapes/book-22-grapes-2",
+   "22/labels/book-22-labels-1"
   ],
   [
-   "讲义照片 209",
-   "品种及发酵选择",
-   "22/grapes"
+   "讲义 p.94 · 照片 212 · 幻灯片 297–300",
+   "Prädikat 六档与留甜。BA 的贵腐条件按课本和讲义 p.96 的明示核对。",
+   "22/labels/book-22-labels-1",
+   "22/grapes/s89-germany-sweetness"
   ],
   [
-   "讲义照片 210",
-   "品种及发酵选择",
-   "22/grapes"
+   "讲义 p.95 · 照片 213 · 幻灯片 301–304",
+   "Trocken、halbtrocken、feinherb、珍藏酒和晚摘酒。",
+   "22/labels/book-22-labels-1"
   ],
   [
-   "讲义照片 211",
-   "品种及发酵选择",
-   "22/grapes"
+   "讲义 p.96 · 照片 214 · 幻灯片 305–308",
+   "逐串、逐粒、高度干缩和冰冻原料的选择。",
+   "22/labels/book-22-labels-1"
   ],
   [
-   "讲义照片 212",
-   "Prädikat、产区与 VDP",
-   "22/labels"
+   "讲义 p.97 · 照片 215 · 幻灯片 309–312",
+   "同形酒标、国家来源新规与 VDP，区分年份。",
+   "22/labels/book-22-labels-2"
   ],
   [
-   "讲义照片 213",
-   "Prädikat、产区与 VDP",
-   "22/labels"
+   "讲义 p.98 · 照片 216 · 幻灯片 313–316",
+   "VDP 四层、顶级园干酒 GG 与甜酒的 Prädikat。",
+   "22/labels/book-22-labels-2"
   ],
   [
-   "讲义照片 214",
-   "Prädikat、产区与 VDP",
-   "22/labels"
+   "讲义 p.99 · 照片 217",
+   "德国总图，沿莱茵河与支流关系改用正文定位。",
+   "22/regions/book-22-regions-2"
   ],
   [
-   "讲义照片 215",
-   "Prädikat、产区与 VDP",
-   "22/labels"
+   "讲义 p.100 · 照片 218",
+   "局部村庄地图，村名、位置与风格对照。",
+   "22/regions/book-22-regions-1",
+   "22/regions/book-22-regions-2"
   ],
   [
-   "讲义照片 216",
-   "Prädikat、产区与 VDP",
-   "22/labels"
+   "讲义 p.101 · 照片 219 · 幻灯片 317–320",
+   "法定产区、中摩泽尔名园、陡坡和板岩。",
+   "22/climate/s89-mosel-slope",
+   "22/regions/book-22-regions-2"
   ],
   [
-   "讲义照片 217",
-   "主要产区与风格",
-   "22/regions"
+   "讲义 p.102 · 照片 222 · 幻灯片 321–324",
+   "莱茵高朝南坡、河岸与陶努斯山，代表村。",
+   "22/regions/book-22-regions-1"
   ],
   [
-   "讲义照片 218",
-   "主要产区与风格",
-   "22/regions"
+   "讲义 p.103 · 照片 223 · 幻灯片 325–328",
+   "纳厄和莱茵黑森的地势、村庄与风格。",
+   "22/regions/book-22-regions-1"
   ],
   [
-   "讲义照片 219",
-   "主要产区与风格",
-   "22/regions"
+   "讲义 p.104 · 照片 224 · 幻灯片 329–332",
+   "法尔兹海德山雨影及巴登成熟黑皮诺。",
+   "22/regions/book-22-regions-1"
   ],
   [
-   "讲义照片 222",
-   "主要产区与风格",
-   "22/regions"
+   "讲义 p.105 · 照片 225 · 幻灯片 333–336",
+   "弗兰肯西万尼与扁瓶，附奥地利法规导入。",
+   "22/regions/book-22-regions-1",
+   "23/regions/book-23-regions-1"
   ],
   [
-   "讲义照片 223",
-   "主要产区与风格",
-   "22/regions"
+   "讲义 p.106 · 照片 226 · 幻灯片 337–340",
+   "奥地利 DAC、甜酒与 Kabinett。",
+   "23/regions/book-23-regions-2"
   ],
   [
-   "讲义照片 224",
-   "主要产区与风格",
-   "22/regions"
+   "讲义 p.107 · 照片 227",
+   "奥地利地图中的州、河流与湖区，改用正文定位。",
+   "23/regions/book-23-regions-1"
   ],
   [
-   "讲义照片 225",
-   "主要产区与风格",
-   "22/regions"
+   "讲义 p.108 · 照片 228 · 幻灯片 341–344",
+   "奥地利酒标、气候、年份与品种。",
+   "23/varieties/book-23-varieties-1",
+   "23/varieties/book-23-varieties-2",
+   "23/regions/book-23-regions-1"
   ],
   [
-   "讲义照片 228",
-   "奥地利品种与气候",
-   "23/varieties"
+   "讲义 p.109 · 照片 229 · 幻灯片 345–348",
+   "绿维特利纳控产、两种雷司令与蓝佛朗克。",
+   "23/varieties/book-23-varieties-1",
+   "23/varieties/book-23-varieties-2"
   ],
   [
-   "讲义照片 229",
-   "奥地利品种与气候",
-   "23/varieties"
+   "讲义 p.110 · 照片 230 · 幻灯片 349–352",
+   "茨威格亲本、圣罗兰与东部产区。",
+   "23/varieties/book-23-varieties-2",
+   "23/regions/book-23-regions-1"
   ],
   [
-   "讲义照片 230",
-   "奥地利品种与气候",
-   "23/varieties"
+   "讲义 p.111 · 照片 231 · 幻灯片 353–356",
+   "下奥地利、瓦豪梯田与布尔根兰。瓦豪品种按 DAC 层级细分。",
+   "23/regions/book-23-regions-1",
+   "23/regions/book-23-regions-3"
   ],
   [
-   "讲义照片 225",
-   "奥地利法规、四州及 DAC",
-   "23/regions"
+   "讲义 p.112 · 照片 232 · 幻灯片 357–360",
+   "湖区的贵腐与布尔根兰干红，匈牙利定位。",
+   "23/regions/book-23-regions-1",
+   "23/regions/book-23-regions-2",
+   "24/site/book-24-site-2"
   ],
   [
-   "讲义照片 226",
-   "奥地利法规、四州及 DAC",
-   "23/regions"
+   "讲义 p.113 · 照片 233 · 幻灯片 361–364",
+   "匈牙利酿造更新、内陆气候、托卡伊山脉与河流。",
+   "24/site/book-24-site-2"
   ],
   [
-   "讲义照片 227",
-   "奥地利法规、四州及 DAC",
-   "23/regions"
+   "讲义 p.114 · 照片 234",
+   "匈牙利与托卡伊地图，保留东北部边境和山麓定位。",
+   "24/site/book-24-site-2"
   ],
   [
-   "讲义照片 228",
-   "奥地利法规、四州及 DAC",
-   "23/regions"
+   "讲义 p.115 · 照片 235 · 幻灯片 365–368",
+   "富尔民特的酸度与结构，另两个品种增添芳香。",
+   "24/site/book-24-site-1"
   ],
   [
-   "讲义照片 229",
-   "奥地利法规、四州及 DAC",
-   "23/regions"
+   "讲义 p.116 · 照片 236 · 幻灯片 369–372",
+   "基酒和贵腐粒的两路合流、12–60 小时及篓数。",
+   "24/styles/s89-tokaj-aszu",
+   "24/styles/book-24-styles-2"
   ],
   [
-   "讲义照片 230",
-   "奥地利法规、四州及 DAC",
-   "23/regions"
+   "讲义 p.117 · 照片 237 · 幻灯片 373–376",
+   "干型、Szamorodni 及贵腐程度与采收的关系。",
+   "24/site/s89-tokaj-harvest",
+   "24/styles/book-24-styles-1"
   ],
   [
-   "讲义照片 231",
-   "奥地利法规、四州及 DAC",
-   "23/regions"
+   "讲义 p.118 · 照片 238 · 幻灯片 377–380",
+   "晚收、阿苏、历史酒标及残糖，注明 6 篓口径差异。",
+   "24/styles/book-24-styles-1",
+   "24/styles/book-24-styles-2"
   ],
   [
-   "讲义照片 232",
-   "奥地利法规、四州及 DAC",
-   "23/regions"
+   "讲义 p.119 · 照片 239 · 幻灯片 381–384",
+   "精华自流汁和酒款总览。另有课务提示与结束页。",
+   "24/site/s89-tokaj-harvest",
+   "24/styles/book-24-styles-1",
+   "24/styles/book-24-styles-2"
   ],
   [
-   "讲义照片 233",
-   "托卡伊区位、品种及采收",
-   "24/site"
+   "讲义 p.80 · 照片 198 · 幻灯片 249–252",
+   "混种与小种植者、葡萄牙地理标志、Quinta 等酒标术语及五个 DOC",
+   "31/overview/book-31-overview-1",
+   "31/overview/book-31-overview-2",
+   "31/overview/book-31-overview-3"
   ],
   [
-   "讲义照片 234",
-   "托卡伊区位、品种及采收",
-   "24/site"
+   "讲义 p.81 · 照片 199",
+   "葡萄牙五个 DOC 位置图、波尔图与里斯本、Alentejo DOC 和 Alentejano IGP 的范围关系",
+   "31/overview/book-31-overview-3",
+   "31/overview/s89-portugal-location",
+   "31/central-south/book-31-central-south-3"
   ],
   [
-   "讲义照片 235",
-   "托卡伊区位、品种及采收",
-   "24/site"
+   "讲义 p.82 · 照片 200 · 幻灯片 253–256",
+   "五个 DOC 位置索引、高棚架及高主蔓 VSP、三个绿酒白品种及典型风格",
+   "31/overview/book-31-overview-3",
+   "31/north/book-31-north-1"
   ],
   [
-   "讲义照片 236",
-   "托卡伊区位、品种及采收",
-   "24/site"
+   "讲义 p.83 · 照片 201 · 幻灯片 257–260",
+   "绿酒与杜罗的位置对照、杜罗春霜夏雨冰雹、片岩陡坡及传统混种",
+   "31/overview/book-31-overview-3",
+   "31/north/book-31-north-2"
   ],
   [
-   "讲义照片 237",
-   "托卡伊风格及酿造",
-   "24/styles"
+   "讲义 p.84 · 照片 202 · 幻灯片 261–264",
+   "三种坡地种植布局、杜罗五个红品种、国产多瑞加与静止红白酒",
+   "31/north/book-31-north-2"
   ],
   [
-   "讲义照片 238",
-   "托卡伊风格及酿造",
-   "24/styles"
+   "讲义 p.85 · 照片 203 · 幻灯片 265–268",
+   "杜奥园地、昼夜温差、品种与风格。讲义列部分园地为 200–500 米，课本列多数园地为 400–500 米",
+   "31/north/book-31-north-3",
+   "31/overview/book-31-overview-4"
   ],
   [
-   "讲义照片 239",
-   "托卡伊风格及酿造",
-   "24/styles"
+   "讲义 p.86 · 照片 204 · 幻灯片 269–272",
+   "拜拉达与阿连特茹位置、拜拉达黏土与采收雨、巴加及白品种",
+   "31/overview/book-31-overview-3",
+   "31/central-south/book-31-central-south-1"
   ],
   [
-   "讲义照片 198",
-   "葡萄牙概览及类别",
-   "31/overview"
+   "讲义 p.87 · 照片 205 · 幻灯片 273–276",
+   "阿连特茹南北风格、混酿品种与 DOC／地区餐酒地图",
+   "31/central-south/book-31-central-south-2",
+   "31/central-south/book-31-central-south-3"
   ],
   [
-   "讲义照片 199",
-   "葡萄牙概览及类别",
-   "31/overview"
+   "讲义 p.88 · 照片 206 · 幻灯片 277–278",
+   "阿连特茹地区餐酒、里斯本与塞图巴尔半岛，以及科拉雷斯沙地个例",
+   "31/central-south/book-31-central-south-3"
   ],
   [
-   "讲义照片 200",
-   "葡萄牙概览及类别",
-   "31/overview"
-  ],
-  [
-   "讲义照片 200",
-   "绿酒、杜罗与杜奥",
-   "31/north"
-  ],
-  [
-   "讲义照片 201",
-   "绿酒、杜罗与杜奥",
-   "31/north"
-  ],
-  [
-   "讲义照片 202",
-   "绿酒、杜罗与杜奥",
-   "31/north"
-  ],
-  [
-   "讲义照片 203",
-   "绿酒、杜罗与杜奥",
-   "31/north"
-  ],
-  [
-   "讲义照片 204",
-   "拜拉达、阿连特茹及地区餐酒",
-   "31/central-south"
-  ],
-  [
-   "讲义照片 205",
-   "拜拉达、阿连特茹及地区餐酒",
-   "31/central-south"
-  ],
-  [
-   "讲义照片 206",
-   "拜拉达、阿连特茹及地区餐酒",
-   "31/central-south"
-  ],
-  [
-   "讲义照片 240",
-   "葡萄牙课程开场及概览",
-   "31/overview"
+   "讲义 p.79 · 照片 240 · 幻灯片 245–248",
+   "静止酒的现代发展、沿海与内陆气候、海拔及海风",
+   "31/overview/book-31-overview-2"
   ]
  ],
  "transcripts": [
   [
-   "11 月 22 日 22:57 转写文件",
-   "葡萄牙概览、主要产区及德国上半段",
-   "31/overview",
-   "31/north",
-   "31/central-south",
-   "22/climate",
-   "22/grapes",
-   "22/labels"
+   "线上第 10 课 · 22:57 文件 · 开场至 08:15 段",
+   "静止酒概况、沿海对内陆与南北梯度、混种分采、酒标术语。Reserva 规则按葡萄牙法规核对",
+   "31/overview/book-31-overview-2",
+   "31/overview/book-31-overview-1"
   ],
   [
-   "11 月 22 日 10:04 转写文件",
-   "德国河谷与产区、奥地利及托卡伊",
-   "22/climate",
-   "22/regions",
-   "23/varieties",
-   "23/regions",
-   "24/site",
-   "24/styles"
+   "线上第 10 课 · 22:57 文件 · 08:15–15:42",
+   "五个 DOC，绿酒海洋性气候、高棚架与 VSP、典型酒款，杜罗马朗山屏障和年份风险",
+   "31/overview/book-31-overview-3",
+   "31/north/book-31-north-1",
+   "31/north/book-31-north-2"
+  ],
+  [
+   "线上第 10 课 · 22:57 文件 · 15:42–21:03",
+   "杜罗三种坡地布局、国产多瑞加及混酿、杜罗红白对照，杜奥依克加多与珍娜",
+   "31/north/book-31-north-2",
+   "31/north/book-31-north-3"
+  ],
+  [
+   "线上第 10 课 · 22:57 文件 · 21:03 起至德国话题前",
+   "拜拉达巴加采收与酿造、阿连特茹混酿与品种别名、地区餐酒",
+   "31/central-south/book-31-central-south-1",
+   "31/central-south/book-31-central-south-2",
+   "31/central-south/book-31-central-south-3"
+  ],
+  [
+   "线上第 10 课 · 22:57 文件 · 21:03 起段末的口头作业",
+   "老师提示复习酒款风格、丹魄各地产区别名及国产多瑞加混酿搭档。原题页、确切题干与分值仍待提供",
+   "31/overview/book-31-overview-4",
+   "31/north/book-31-north-2",
+   "31/north/book-31-north-1"
+  ],
+  [
+   "线上第 10 课 · 22:57 文件 · 21:03 起段中转入德国至 45:58 前",
+   "冷凉地区与园址、分批采收、雷司令及其他主要品种。转入德国的具体秒数在这一段内未标出",
+   "22/climate/book-22-climate-2",
+   "22/grapes/book-22-grapes-1",
+   "22/grapes/book-22-grapes-2"
+  ],
+  [
+   "线上第 10 课 · 22:57 文件 · 50:57 后",
+   "冰酒的果味与保酸、留甜与糖强化、六种 Prädikat 和国家来源新规及 VDP",
+   "22/grapes/s89-germany-white-making",
+   "22/grapes/s89-germany-sweetness",
+   "22/labels/book-22-labels-1",
+   "22/labels/book-22-labels-2"
+  ],
+  [
+   "线上第 11 课 · 10:04 文件 · 00:02–01:40",
+   "河水调温、反光和秋雾。先辨各自作用，再解释成熟与贵腐",
+   "22/climate/book-22-climate-1"
+  ],
+  [
+   "线上第 11 课 · 10:04 文件 · 01:40–05:08 · 口头作业提示",
+   "教师提到摩泽尔题可分写板岩、陡坡朝向和河流。课堂只给出答题方向，练习册题干、页码及分值待提供",
+   "22/climate/s89-mosel-slope",
+   "22/regions/book-22-regions-2"
+  ],
+  [
+   "线上第 11 课 · 10:04 文件 · 05:16–32:09",
+   "从莱茵高、纳厄和莱茵黑森读到法尔兹、巴登和弗兰肯，用园地及成熟度比较酒款",
+   "22/regions/book-22-regions-1"
+  ],
+  [
+   "线上第 11 课 · 10:04 文件 · 32:09 · 口头作业提示",
+   "教师提醒完成德国部分作业。提醒本身未给出练习册原题页、题干或分值",
+   "22/regions/book-22-regions-1"
+  ],
+  [
+   "线上第 11 课 · 10:04 文件 · 32:09 起至转入匈牙利前",
+   "奥地利法规、Kabinett 与稻草酒、地方品种及气候、瓦豪和新锡德尔湖",
+   "23/varieties/book-23-varieties-1",
+   "23/varieties/book-23-varieties-2",
+   "23/regions/book-23-regions-1",
+   "23/regions/book-23-regions-2",
+   "23/regions/book-23-regions-3"
+  ],
+  [
+   "线上第 11 课 · 10:04 文件 · 约 01:14:08 起",
+   "匈牙利的产区背景、山脉与两条河的作用。01:22:13 起讨论托卡伊品种与贵腐",
+   "24/site/book-24-site-2",
+   "24/site/s89-tokaj-harvest"
+  ],
+  [
+   "线上第 11 课 · 10:04 文件 · 01:26:34 起至课末",
+   "阿苏与苏玳酿法对比、精华自流汁、干型和晚收，以及教师把课本 6 篓 180 克／升校正为 150 克／升",
+   "24/styles/book-24-styles-1",
+   "24/styles/s89-tokaj-aszu",
+   "24/styles/book-24-styles-2"
   ]
  ],
- "references": {}
+ "references": {
+  "22": [
+   ["德国葡萄酒协会 · Prädikat 与原料门槛", "https://www.winesofgermany.com/our-wine/quality-standards/quality-standard/449/pr%C3%A4dikate"],
+   ["德国葡萄酒协会 · 2021 年修法与过渡期", "https://www.winesofgermany.com/wine-industry/wine-law-and-regulations"],
+   ["德国葡萄酒协会 · PDO 来源层级", "https://www.winesofgermany.com/our-wine/quality-standards/quality-standard/462/neue-herkunftspyramide-f%C3%BCr-qualit%C3%A4ts-und-pr%C3%A4dikatsweine"]
+  ],
+  "23": [
+   ["奥地利联邦农业部 · 葡萄酒法与 Kabinett", "https://www.bmluk.gv.at/themen/landwirtschaft/gemeinsame-agrarpolitik-foerderungen/gmo-rechtsinfo/gmo-wein/Weingesetz.html"],
+   ["奥地利葡萄酒营销协会 · 瓦豪 DAC 三级规则", "https://www.austrianwine.com/fileadmin/user_upload/PDF/PTs/Wachau_now_a_DAC_region.pdf"],
+   ["奥地利葡萄酒营销协会 · 新锡德尔湖与鲁斯特规则", "https://www.austrianwine.com/fileadmin/user_upload/PDF/PTs/Protection_of_origin_for_sweet_wines_from_Lake_Neusiedl_.pdf"],
+   ["威非尔特 DAC · Reserve 与 Große Reserve", "https://www.weinvierteldac.at/wp-content/uploads/Weinviertel_DE_EN_202201_WEB.pdf#page=20"]
+  ],
+  "24": [
+   ["托卡伊产区委员会 · 适用于 2025 年 8 月 1 日后采收的规格（第 10 版）", "https://tokajiborvidek.hu/pdf/tokaj_termekleiras_10_valtozat_korr.pdf#page=18"]
+  ],
+  "31": [
+   ["葡萄牙官方公报 · 静止酒 Reserva 等术语（第 13 条）", "https://diariodarepublica.pt/dr/detalhe/portaria/314-2024-898867722"],
+   ["葡萄牙葡萄与葡萄酒研究所 · 产区及地理标志目录", "https://www.ivv.gov.pt/regioes-vitivinicolas/mapa-das-regioes/"],
+   ["绿酒产区委员会 · 子产区、葡萄品种与风格", "https://www.vinhoverde.pt/fotos/documentacao/press_kit_vinhos_verdes_pt_482171665686e8c381199a.pdf#page=20"],
+   ["杜罗河及波特酒研究所 · 杜罗划界与管理历史", "https://www.ivdp.pt/pt/vinhos/vinhos-do-porto/historia/"],
+   ["葡萄牙葡萄与葡萄酒研究所 · Colares 沙地与老藤", "https://www.ivv.gov.pt/casta/ramisco/"]
+  ]
+ }
 }

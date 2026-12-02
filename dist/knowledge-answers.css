@@ -1,4 +1,3 @@
-.answer-page{max-width:1020px;padding-bottom:64px}
 .answer-intro{margin-bottom:21px}
 .answer-intro p{color:var(--muted);margin:8px 0 0}
 .answer-lesson-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 0;font-size:.9rem}
@@ -11,8 +10,8 @@
 .answer-question-image figcaption{font-size:.8rem;color:var(--muted)}
 .answer-source{font-size:.84rem;color:var(--muted)}
 .answer-page a,.answer-empty button{color:var(--wine);text-decoration:underline;text-underline-offset:3px}
-.answer-library{margin:30px 0 0;scroll-margin-top:96px}
-.answer-library h2{font-size:clamp(24px,4vw,32px);margin:0 0 14px}
+.answer-library{margin:18px 0 0;scroll-margin-top:96px}
+.answer-intro h2{font-size:clamp(24px,4vw,32px);margin:0}
 .answer-filters{display:grid;grid-template-columns:minmax(180px,2fr) minmax(75px,.75fr) minmax(105px,1fr) minmax(135px,1.25fr) minmax(115px,1.25fr);gap:10px}
 .answer-filters label{display:grid;gap:5px;min-width:0;font-size:.84rem}
 .answer-filters :is(input,select){font:inherit;box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--line);border-radius:5px;padding:9px;background:var(--white);color:var(--ink);min-height:42px}

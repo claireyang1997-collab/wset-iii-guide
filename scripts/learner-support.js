@@ -2,7 +2,7 @@
 knowledgeTopics.push(...learnerSupport.topics);
 knowledgeCases.push(...learnerSupport.cases);
 Object.assign(knowledgeFuture.find(f=>f.id==='winemaking'),{added:true,status:'正文与自编自查已收录',summary:'第7–10章：通用工艺 → 白／甜 → 红／桃红 → 成本与价格。已有12个自查主题与2个跨主题情境；原练习册第5、6页已收录，可到“练习与复习”作答。'});
-function learnerChapterPractice(ch){return `<a href="#map/chapter/${ch}">第 ${ch} 章 · 简答题与参考答案 →</a>`;}
+function learnerChapterPractice(ch){return `<a href="#practice/answers/chapter/${ch}">第 ${ch} 章 · 简答题与参考答案 →</a>`;}
 function learnerPracticeSection(){return `<section class="learner-practice"><div class="eyebrow">EXPLAIN IT YOURSELF</div><h2>第 7–10 章 · 简答题练习</h2><p>先按题干与分值写答案，再展开参考作答，核对每个要点。</p><div class="learner-chapters">${[7,8,9,10].map(ch=>`<article><h3>第 ${ch} 章 · ${bookChapters.find(c=>c.id===ch).short||bookChapters.find(c=>c.id===ch).title}</h3><p>${knowledgeQuestionsForChapter(ch).length} 道简答题</p>${learnerChapterPractice(ch)}</article>`).join('')}</div><p class="fine">这里是根据现有正文整理的自编练习。机构练习册第5、6页已另行收录：<a href="#workbook/3">第三课原题</a>、<a href="#workbook/4">第四课原题</a>。</p></section>`;}
 function learnerStartView(){return `<main id="main" class="wrap learner-start"><a class="back" href="#home">← 返回章节目录</a><header class="page-intro"><div class="eyebrow">START WITH THE QUESTION</div><h1 class="page-title"><span>第一次来，</span><span>从这里开始</span></h1><p>每节都要能回答：对象是什么，为什么变化，在什么条件下怎样选，最后带来什么结果。</p><p class="fine">当前学习范围为课本第4–11章（p.30–106）及第13–16章（p.110–129），并整合配套讲义与课堂转写。本站是个人学习整理，不是完整的 WSET Ⅲ 课程。</p></header><section><h2>顺着这条线读</h2><ol class="learner-path">${[
  [4,'先认清葡萄藤','分开多年生木、一年生木与当年新梢。结论：葡萄长在当年新梢上，新梢通常由一年生木上的芽长出。'],

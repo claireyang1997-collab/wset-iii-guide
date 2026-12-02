@@ -81,9 +81,10 @@
 .s7-image-grid .s7-detail-figure h3 { font: 600 .95rem/1.55 var(--sans); }
 .s7-image-grid .textbook-original-link { height: clamp(155px, 28cqi, 230px); }
 .s7-image-grid .textbook-original-link img { height: 100%; }
+.s7-photo-panel { display: block; width: auto; max-width: 100%; height: 100%; margin-inline: auto; overflow: hidden; }
 .s7-image-grid .s7-detail-figure figcaption { flex: 1; }
-#s7-lees-vessel, #s7-saumur-champigny-label { max-width: 29rem; }
-:is(#s7-lees-vessel, #s7-saumur-champigny-label) img { max-height: 280px; }
+#s7-saumur-champigny-label { max-width: 29rem; }
+#s7-saumur-champigny-label img { max-height: 280px; }
 #s7-chenin-grapes {
  max-width: 24rem;
  margin-inline: auto;

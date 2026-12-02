@@ -142,8 +142,8 @@ function previousKnowledgeAnswers() {
   return [...topics, ...cases];
 }
 
-function knowledgeMapView() {
-  const [, route, slug] = location.hash.split('/');
+function shortAnswerBankView() {
+  const [, , route, slug] = location.hash.split('/');
   const activeChapter = route === 'chapter' && bookChapters.some(ch => String(ch.id) === slug) ? slug : '';
   const selected = route === 'question' ? slug : '';
   const activeSource = route === 'lesson' && Object.hasOwn(knowledgeAnswerSources,slug) ? slug : '';
@@ -153,18 +153,17 @@ function knowledgeMapView() {
   const count = all.filter(item => knowledgeAnswerSourceMatches(item,activeSource)
     && (!activeChapter || item.read?.startsWith(activeChapter+'/'))).length;
   const prior = previousKnowledgeAnswers();
-  return `<main id="main" class="wrap answer-page">
-    <header class="page-intro answer-intro">
-      <h1 class="page-title">简答题库</h1>
+  return `<section class="answer-page" aria-labelledby="answer-library-title">
+    <header class="answer-intro">
+      <h2 id="answer-library-title">简答题库</h2>
       <p>两次线下讲评的题干、原分值、参考答案与答题方法</p>
       <nav class="answer-lesson-links" aria-label="按讲评日期查看">
-        <a href="#map/lesson/nov7">11 月 7 日讲评</a>
-        <a href="#map/lesson/nov28">11 月 28 日讲评</a>
-        <a href="#map/lesson/mock">本站模拟题</a>
+        <a href="#practice/answers/lesson/nov7">11 月 7 日讲评</a>
+        <a href="#practice/answers/lesson/nov28">11 月 28 日讲评</a>
+        <a href="#practice/answers/lesson/mock">本站模拟题</a>
       </nav>
     </header>
-    <section id="knowledge-library" class="answer-library" aria-labelledby="answer-library-title">
-      <h2 id="answer-library-title">按题找答案</h2>
+    <section id="knowledge-library" class="answer-library" aria-label="筛选与作答">
       <div class="answer-filters">
         <label><span>关键词</span><input type="search" data-answer-filter="query" placeholder="如 苏玳、酸度、Ripasso"></label>
         <label><span>题型</span><select data-answer-filter="type"><option value="">全部</option>${knowledgeAnswerTypes.map(type => `<option>${type}</option>`).join('')}</select></label>
@@ -177,11 +176,11 @@ function knowledgeMapView() {
       <p class="answer-empty" hidden>没有符合当前筛选条件的题目。<button type="button" data-answer-clear>清除筛选</button></p>
     </section>
     ${prior.length ? `<details class="answer-history"><summary>以前保存的自查作答（${prior.length}）</summary>${prior.map(record => `<section><h3>${safe(record.title)}</h3>${record.answers.map(answer => `<p>${safe(answer)}</p>`).join('')}</section>`).join('')}</details>` : ''}
-  </main>`;
+  </section>`;
 }
 
-function bindKnowledgeMap() {
-  if (!/^#map(?:\/|$)/.test(location.hash)) return;
+function bindShortAnswerBank() {
+  if (!/^#practice\/answers(?:\/|$)/.test(location.hash)) return;
   const root = document.querySelector('.answer-page');
   if (!root) return;
 

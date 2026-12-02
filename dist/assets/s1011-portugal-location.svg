@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="496" viewBox="0 0 740 496" role="img" aria-labelledby="title description">
+  <title id="title">葡萄牙五个法定产区位置示意</title>
+  <desc id="description">西北沿海是绿酒。杜罗河从内陆向西流过波尔图。杜奥在杜罗河以南，拜拉达在杜奥西侧。阿连特茹在东南内陆。圆点示意位置，不表示产区边界。</desc>
+  <style>
+    text {font-family:"PingFang SC","Microsoft YaHei",sans-serif;fill:#2d382b}
+    .region {font-size:23px;font-weight:650}
+    .foreign {font-size:15px;fill:#56614c}
+    .label {font-size:17px;fill:#46594a}
+    .line {fill:none;stroke:#69715f;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    .dot {stroke:#fffcf4;stroke-width:2}
+  </style>
+  <rect x="1" y="1" width="738" height="494" rx="15" fill="#f9f6ed" stroke="#d4d7ca" stroke-width="2"/>
+  <path d="M25 66H718V456H25Z" fill="#e4eff1"/>
+  <path d="M328 66H718V356L624 359L588 391L520 416L480 413L449 431L420 437L389 425L373 438L328 439L308 445L292 431L304 397L297 376L283 355L291 333L280 316L289 301L287 283L297 260L303 229L308 210L314 185L315 157L321 132L318 111L328 87Z" fill="#e9e2cc"/>
+  <path d="M328 86L349 82L362 74L382 83L403 76L413 89L437 92L447 103L465 102L473 123L466 145L448 159L442 171L426 178L429 203L417 219L421 242L411 251L417 274L406 290L416 311L405 330L413 351L401 372L408 389L397 415L389 425L373 438L328 439L308 445L292 431L304 397L297 376L283 355L291 333L280 316L289 301L287 283L297 260L303 229L308 210L314 185L315 157L321 132L318 111Z" fill="#f5eed9" stroke="#9b947d" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M457 158C429 159 418 169 393 165S357 172 340 170S326 179 312 175M540 297C510 300 469 307 437 309S401 318 380 312S350 319 336 333S308 341 284 352" fill="none" stroke="#7eabba" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="311" cy="176" r="4" fill="#46594a"/>
+  <circle cx="287" cy="350" r="4" fill="#46594a"/>
+  <text x="228" y="171" class="label">波尔图</text>
+  <text x="203" y="371" class="label">里斯本</text>
+  <text x="100" y="294" class="label">大西洋</text>
+  <text x="550" y="99" class="label">西班牙</text>
+  <text x="440" y="197" class="foreign">杜罗河</text>
+
+  <path class="line" d="M342 118H213L198 128"/>
+  <circle class="dot" cx="342" cy="118" r="8" fill="#698863"/>
+  <text class="region" x="42" y="126">绿酒</text>
+  <text class="foreign" x="42" y="150">Vinho Verde · 西北沿海</text>
+
+  <path class="line" d="M409 168H514L531 156"/>
+  <circle class="dot" cx="409" cy="168" r="8" fill="#804957"/>
+  <text class="region" x="541" y="151">杜罗河</text>
+  <text class="foreign" x="541" y="175">Douro · 沿河向东</text>
+
+  <path class="line" d="M318 238H204L190 225"/>
+  <circle class="dot" cx="318" cy="238" r="8" fill="#b8864d"/>
+  <text class="region" x="42" y="223">拜拉达</text>
+  <text class="foreign" x="42" y="247">Bairrada · 杜奥以西</text>
+
+  <path class="line" d="M369 231H500L520 246"/>
+  <circle class="dot" cx="369" cy="231" r="8" fill="#597b79"/>
+  <text class="region" x="536" y="248">杜奥</text>
+  <text class="foreign" x="536" y="272">Dão · 杜罗以南</text>
+
+  <path class="line" d="M373 367H510L528 383"/>
+  <circle class="dot" cx="373" cy="367" r="8" fill="#b47755"/>
+  <text class="region" x="541" y="384">阿连特茹</text>
+  <text class="foreign" x="541" y="408">Alentejo · 东南内陆</text>
+
+  <text x="31" y="43" style="font-size:23px;font-weight:650">葡萄牙主要静止酒产区</text>
+  <text x="709" y="42" text-anchor="end" class="foreign">↑ 北</text>
+  <text x="31" y="480" class="foreign">参照讲义产区图重绘。圆点仅示意位置。</text>
+</svg>

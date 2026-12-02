@@ -155,7 +155,7 @@ const classroomNov28 = [
           '朝向有利的陡坡能接收更多太阳辐射，促进葡萄积累糖分和发展成熟果味。'
         ],
         check: '3 分按题干三个因素各答一条。先写有利机制，再写品质结果，临河不等于会受暖流影响。',
-        source: '14:04 转写 00:00:21–00:02:56 起', reading: '22/regions', marks: 3, type: '解释'
+        source: '14:04 转写 00:00:21–00:02:56 起', reading: '22/climate/book-22-climate-1', marks: 3, type: '解释'
       },
       {
         id: 'rheingau-quality', title: '莱茵高的园址与雷司令品质',
@@ -165,7 +165,7 @@ const classroomNov28 = [
           '北面的山地提供一定遮蔽，临河园地还可获得河面反射光和局部温度调节。这些条件能增加充分成熟的机会，形成成熟果味与鲜明酸度并存的风格。'
         ],
         check: '先答地理上具体的位置、朝向和作用，再连到果味浓度或平衡。单写雷司令酸高只能描述其中一项特征。',
-        source: '14:04 录音 00:00:21–00:14:17', reading: '22/regions'
+        source: '14:04 转写 00:00:21–00:14:17', reading: '22/regions/book-22-regions-1'
       },
       {
         id: 'riesling-sweetness', title: '比较摩泽尔半甜 Kabinett 与莱茵高干型雷司令',
@@ -175,7 +175,8 @@ const classroomNov28 = [
           '干型莱茵高样品可以呈现更成熟的桃等核果风味、较高的酒精和更饱满的酒体。向阳的坡地有助于获得成熟果味和较高的采收糖分，发酵程度决定糖有多少转为酒精。'
         ],
         check: '答自然因素时，将凉爽气候接到保酸，向阳坡接到成熟果味。看到 Kabinett、Spätlese 或 Auslese 先判断采收成熟度，再用甜度标识或品鉴确认酒的甜度。',
-        source: '14:04 录音 00:16:51–00:30:38、00:52–00:58', reading: '22/labels'
+        source: '14:04 转写 00:16:51–00:30:38、00:52–00:58', reading: '22/labels/book-22-labels-1',
+        related: ['22/regions/book-22-regions-2','对照摩泽尔与莱茵高']
       },
       {
         id: 'pradikat-sweetness', title: '德国 Prädikat 与成酒甜度',
@@ -186,7 +187,7 @@ const classroomNov28 = [
           '同样的最终酒精度下，起始糖度较高的葡萄汁可能留下更多残糖。结合酒标甜度词或品鉴判断。'
         ],
         check: '按「采收糖度」和「喝起来的甜度」分两句。老师用同样发酵至干、以及相同酒精度的两个情境做比较。',
-        source: '14:04 转写 00:27:19–00:29:01', reading: '22/labels', type: '解释'
+        source: '14:04 转写 00:27:19–00:29:01', reading: '22/labels/book-22-labels-1', type: '解释'
       },
       {
         id: 'german-ice-wine', title: '冰酒与贵腐甜酒怎样浓缩糖分',
@@ -196,7 +197,7 @@ const classroomNov28 = [
           '贵腐则让成熟果粒在藤上失水，浓缩糖与风味。冰酒常保留鲜果特征，贵腐甜酒较常出现干果、蜂蜜等风味。'
         ],
         check: '冰酒写清「冻结采收和压榨」，贵腐写清「受感染果粒失水」。用鲜果和干果作为两种典型风味线索。',
-        source: '14:04 转写 00:29:01–00:30:37 后', reading: '22/labels', type: '比较'
+        source: '14:04 转写 00:29:01–00:30:37 后', reading: '22/labels/book-22-labels-1', type: '比较'
       },
       {
         id: 'three-rieslings', title: '摩泽尔、莱茵高与冰酒的自然因素',
@@ -207,7 +208,8 @@ const classroomNov28 = [
           '冷凉生长季有助冰酒原料保持酸度，入冬后若迅速降至足以使果粒冻结的温度，便有机会获得冰酒原料。'
         ],
         check: '老师确认三款合计 5 分，逐款对应自然条件与成酒特征。半甜或干型的最终残糖与发酵选择有关，写在题目要求酿造时。',
-        source: '14:04 转写 00:52:30–00:58:54', reading: '22/labels', marks: 5, type: '综合'
+        source: '14:04 转写 00:52:30–00:58:54', reading: '22/regions/book-22-regions-2', marks: 5, type: '综合',
+        related: ['22/labels/book-22-labels-1','回看冰酒和甜度术语']
       },
       {
         id: 'gruner', title: '绿维特利纳的果香、白胡椒与质感',
@@ -217,7 +219,7 @@ const classroomNov28 = [
           '成熟健康的葡萄与分拣有助于维持风味浓度和纯净度。在惰性容器控温发酵可保持鲜果香。细酒泥接触可增加质感，使用大旧桶时也能让木香保持克制。'
         ],
         check: '用分拣回答纯净度、控温回答果香、酒泥回答质感。具体香气以杯中观察为准。',
-        source: '14:04 录音 01:05:33–01:10:12', reading: '23/varieties'
+        source: '14:04 转写 01:05:33–01:10:12', reading: '23/varieties/book-23-varieties-1'
       }
     ]
   },
@@ -294,7 +296,8 @@ const classroomNov28 = [
           '杜罗河内陆园地更热更干。成熟的本地红葡萄混酿可形成深色、成熟黑果及饱满的结构。有些陡坡梯田机械作业困难，维护和手采增加成本。'
         ],
         check: '题目问风格时先写结构、果味和成因。若追问价格，再加梯田、采收及单位成本。',
-        source: '15:56 录音 00:33:01–00:48', reading: '31/north'
+        source: '15:56 转写 00:33:01–00:48', reading: '31/north/book-31-north-1',
+        related: ['31/north/book-31-north-2','对照杜罗河静止红酒']
       }
     ]
   }

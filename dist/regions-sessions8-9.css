@@ -2,6 +2,65 @@
  container-type: inline-size;
 }
 
+.regional-review-nav,
+.regional-workbook-links {
+ display: flex;
+ flex-wrap: wrap;
+ gap: .4rem .75rem;
+ font-size: .85rem;
+}
+
+.regional-review-nav {
+ border-block: 1px solid var(--line);
+ padding: .7rem 0;
+}
+
+.regional-review-nav a,
+.regional-practice-review a {
+ color: var(--wine);
+ text-decoration: underline;
+ text-underline-offset: 3px;
+}
+
+.book-review h2[id^="regional-"] {
+ scroll-margin-top: 125px;
+ width: fit-content;
+}
+
+.book-review h2[id^="regional-"]:focus-visible {
+ outline: 2px solid #7c8966;
+ outline-offset: 4px;
+ border-radius: 2px;
+}
+
+.regional-review-table th:first-child {
+ width: 23%;
+}
+
+.regional-review-table td:last-child a {
+ display: inline-block;
+ margin: 0 0 .25rem;
+}
+
+@media (max-width: 700px) {
+ .regional-review-table {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  table-layout: fixed;
+ }
+
+ .regional-review-table th:first-child {
+  min-width: 0;
+  width: 24%;
+ }
+
+ .regional-review-table :is(th, td) {
+  font-size: .78rem;
+  padding: .45rem;
+  white-space: normal;
+ }
+}
+
 .book-reading .s89-flow-steps {
  display: grid;
  grid-template-columns: repeat(4, minmax(0, 1fr));

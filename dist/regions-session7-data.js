@@ -160,7 +160,7 @@ const regionsSession7 = {
    "南特、白瓜、密斯卡岱酒标与 Sur Lie",
    "18/muscadet",
    "18/muscadet/s7-nantais-map",
-   "18/muscadet/s7-lees-vessel"
+   "18/muscadet/book-18-muscadet-2"
   ],
   [
    "讲义照片 37",
@@ -981,10 +981,10 @@ const regionsSession7 = {
        "figure": "sur-lie"
       },
       {
-       "text": "Muscadet Sèvre et Maine Sur Lie 是典型酒标。酒在细酒泥上越冬，采收后次年装瓶。装瓶前减少搬动有利保鲜，酒泥接触也能给轻酒体增加质地。接触时间相对短，通常没有明显酵母香。Sur Lie 标示还有适用的产区规范与装瓶要求。"
+       "text": "Muscadet Sèvre et Maine Sur Lie 是典型酒标。发酵结束后，酒液留在罐中，与沉在罐底的细酒泥接触过冬。细酒泥主要由发酵后留下的酵母细胞组成。酵母细胞逐渐分解，释放的物质让轻盈的酒液口感更圆润。"
       },
       {
-       "figure": "lees-vessel"
+       "text": "酒在采收后的次年装瓶。装瓶前少搬动，有助保留清新果味。酒泥接触时间相对短，通常没有明显的酵母香。使用 Sur Lie 标示须符合相应产区的规范与装瓶要求。"
       }
      ]
     }

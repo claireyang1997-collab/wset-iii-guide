@@ -67,7 +67,7 @@ const classroomCases = [
 function classroomQuestionReview(session, id) {
   const workbook = session + '/' + id;
   const bankEntry = classroomNov7.find(example => example.workbook === workbook);
-  const bankLink = bankEntry ? `<p><a href="#map/question/nov7-${bankEntry.id}">查看这道原题的线下讲评与作答要点 →</a></p>` : '';
+  const bankLink = bankEntry ? `<p><a href="#practice/answers/question/nov7-${bankEntry.id}">查看这道原题的线下讲评与作答要点 →</a></p>` : '';
   const item = classroomCases.find(example => example.question === workbook);
   if (!item) return bankLink;
   return `<details class="practice-resource lesson-review-case" id="classroom-${item.key}">
@@ -144,8 +144,8 @@ function classroomTips() {
       <h2>老师线下 Tips</h2>
       <p>把题目拆开，每一点都答到它问的结果。</p>
       <nav class="method-jumps" aria-label="答题方法">
-        <a href="#map/lesson/nov7">11 月 7 日讲评题</a>
-        <a href="#map/lesson/nov28">11 月 28 日讲评题</a>
+        <a href="#practice/answers/lesson/nov7">11 月 7 日讲评题</a>
+        <a href="#practice/answers/lesson/nov28">11 月 28 日讲评题</a>
         <a href="#practice/classroom/nov28-method">葡萄园与酒庄答题框架</a>
         <a href="#practice/classroom/answering">审题与选点</a>
         <a href="#practice/classroom/logic">三级因果链</a>
