@@ -38,13 +38,12 @@ const workbookViewBeforeMemory=workbookView;
 workbookView=function(which){
  const session=Number(which)||1;
  const hasMethod=[5,6].includes(session);
- const intro=`<aside class="wb-source-intro">${practiceSourceBadge('workbook')}<p>题目与分值来自你提供的机构练习册；机构参考答案与评分细则尚未提供。</p><p>作答区下方的“本站自编提示”和复习速记由本站编写；依据老师材料整理的讲解另作标注。</p><small id="note-status" role="status">答案保存在当前浏览器，不跨设备同步。</small></aside>`;
  const nav=`<nav class="wb-section-nav" aria-label="本课作答与复习"><a href="#workbook/${session}/wb-original-${session}">原题作答</a>${hasMethod?`<a href="#workbook/${session}/wb-price-method-${session}">老师讲解整理</a>`:session===1?'<a href="#workbook/1/wb-reference-grafting">老师讲解整理</a>':''}<a href="#workbook/${session}/wb-memory-${session}">本站复习速记</a></nav>`;
  let html=workbookViewBeforeMemory(which).replace('<a class="back" href="#practice">← 全部课程练习</a>','<a class="back" href="#practice/workbook">← 机构练习册</a>');
  html=html.replace('<main ',`<main data-workbook-session="${session}" `);
  const courses=`<nav class="wb-course-switch" aria-label="机构练习册课程">${[1,2,3,4,5,6].map(n=>`<a href="#workbook/${n}"${n===session?' aria-current="page"':''}>第 ${n} 课</a>`).join('')}</nav>`;
  html=html.replace(/<nav class="(?:wb-tabs|practice-mode-tabs)"[\s\S]*?<\/nav>/,courses);
- html=html.replace(/<aside class="callout">[\s\S]*?<\/aside>/,intro+nav);
+ html=html.replace(/<aside class="callout">[\s\S]*?<\/aside>/,nav+'<small class="fine" id="note-status" role="status"></small>');
  html=html.replace(/<section(?=[^>]*class="[^"]*wb-question)/,`<div id="wb-original-${session}" class="wb-original-anchor"></div><section`);
  const supplements=`<section class="wb-study-supplements"><h2>本课复习资料</h2><p>独立作答后，再按来源选择讲解或速记。</p>${workbookPriceMethod(session)}${workbookMemoryPanel(session)}</section>`;
  return html.replace('</main>',supplements+'</main>');
