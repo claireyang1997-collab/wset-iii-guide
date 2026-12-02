@@ -1,6 +1,14 @@
 .answer-page{max-width:1020px;padding-bottom:64px}
 .answer-intro{margin-bottom:21px}
 .answer-intro p{color:var(--muted);margin:8px 0 0}
+.answer-lesson-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 0;font-size:.9rem}
+.answer-provenance{font-size:.76rem}
+.answer-prompt{margin-top:12px}
+.answer-prompt small,.answer-prompt-en{color:var(--muted);font-size:.87rem}
+.answer-prompt p{margin:.4rem 0}
+.answer-question-image{margin:.6rem 0}
+.answer-question-image img{display:block;max-width:min(100%,320px);max-height:180px;width:auto;height:auto;object-fit:contain}
+.answer-question-image figcaption{font-size:.8rem;color:var(--muted)}
 .answer-method{border-block:1px solid var(--line);padding:14px 0 16px}
 .answer-method dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 20px;margin:0}
 .answer-method dt{font-weight:670}
@@ -10,7 +18,7 @@
 .answer-page a,.answer-empty button{color:var(--wine);text-decoration:underline;text-underline-offset:3px}
 .answer-library{margin:30px 0 0;scroll-margin-top:96px}
 .answer-library h2{font-size:clamp(24px,4vw,32px);margin:0 0 14px}
-.answer-filters{display:grid;grid-template-columns:minmax(180px,2fr) minmax(75px,.7fr) minmax(75px,.7fr) minmax(115px,1.25fr);gap:10px}
+.answer-filters{display:grid;grid-template-columns:minmax(180px,2fr) minmax(75px,.75fr) minmax(105px,1fr) minmax(135px,1.25fr) minmax(115px,1.25fr);gap:10px}
 .answer-filters label{display:grid;gap:5px;min-width:0;font-size:.84rem}
 .answer-filters :is(input,select){font:inherit;box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--line);border-radius:5px;padding:9px;background:var(--white);color:var(--ink);min-height:42px}
 .answer-count{font-size:.85rem;color:var(--muted);margin:12px 0 8px}
@@ -42,6 +50,10 @@
 .answer-points li+li{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
 .answer-points p{margin:0;line-height:1.65}
 .answer-point-mark{font-size:.81rem;color:var(--wine);font-weight:650;padding-top:.18em}
+.answer-teacher-points{list-style:decimal;padding-inline-start:1.4rem}
+.answer-teacher-points li{display:list-item}
+.answer-teacher-points li::marker{color:var(--wine);font-weight:650}
+.answer-lesson-method{margin:.8rem 0 0;padding-top:.65rem;border-top:1px solid var(--line);font-size:.9rem}
 .answer-part h3{margin:12px 0 0;font-size:.97rem}
 .answer-part+.answer-part{margin-top:16px;border-top:1px solid var(--line)}
 .answer-source{margin:10px 0 0}
@@ -54,6 +66,6 @@
  .answer-card>summary{grid-template-columns:minmax(0,1fr) 1rem;gap:4px 8px;padding:12px}
  .answer-card>summary::after{grid-column:2;grid-row:1}
  .answer-card>summary strong{grid-column:1 / -1}
- .answer-meta{display:flex;align-items:baseline;gap:8px}
+ .answer-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px}
  .answer-card-body{padding-inline:12px}
 }
